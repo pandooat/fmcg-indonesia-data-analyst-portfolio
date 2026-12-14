@@ -1,0 +1,96 @@
+table fact_market_audit
+	lineageTag: 83fd7f97-74db-5708-9be3-0dba5737fbd9
+
+	column audit_month
+		dataType: string
+		lineageTag: 1c9fad92-9cc8-5f65-a5e9-2c33e0db3df8
+		summarizeBy: none
+		sourceColumn: audit_month
+
+	column month_start_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d1ef0dd5-be11-5cd8-9193-1c1f02e197b0
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column region
+		dataType: string
+		lineageTag: a0fce2c9-5755-5e81-a148-d31a94e4620f
+		summarizeBy: none
+		sourceColumn: region
+
+	column channel
+		dataType: string
+		lineageTag: 20e8c2f3-62ca-5ec6-803d-f3f686b55bff
+		summarizeBy: none
+		sourceColumn: channel
+
+	column sku_id
+		dataType: string
+		lineageTag: 82044d0d-9331-5611-af19-bdfe6c55e36f
+		summarizeBy: none
+		sourceColumn: sku_id
+
+	column brand_sales_idr
+		dataType: double
+		formatString: #,0
+		lineageTag: b79915b8-61e5-5622-9b4b-a6ff71c3712c
+		summarizeBy: sum
+		sourceColumn: brand_sales_idr
+
+	column category_sales_idr
+		dataType: double
+		formatString: #,0
+		lineageTag: 435eaa88-e4e7-5d31-8532-4a6dae1dbad1
+		summarizeBy: sum
+		sourceColumn: category_sales_idr
+
+	column stores_handling
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0030b2d4-8a47-51f3-9bcf-3b5f402c4923
+		summarizeBy: sum
+		sourceColumn: stores_handling
+
+	column total_universe_stores
+		dataType: int64
+		formatString: #,0
+		lineageTag: 18bd6530-13da-50fa-a757-ffdec9405a9f
+		summarizeBy: sum
+		sourceColumn: total_universe_stores
+
+	column handling_store_cat_sales_idr
+		dataType: double
+		formatString: #,0
+		lineageTag: 634291f9-38d4-5a8d-a9d4-122f1bcd9b86
+		summarizeBy: sum
+		sourceColumn: handling_store_cat_sales_idr
+
+	column brand_avg_price_per_unit
+		dataType: double
+		formatString: #,0.0
+		lineageTag: f0bd6de1-e474-5602-a608-98786fc3108a
+		summarizeBy: average
+		sourceColumn: brand_avg_price_per_unit
+
+	column category_avg_price_per_unit
+		dataType: double
+		formatString: #,0.0
+		lineageTag: a67ee985-cbba-59de-9323-ed1c4159970d
+		summarizeBy: average
+		sourceColumn: category_avg_price_per_unit
+
+	partition fact_market_audit = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\fact_market_audit.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    AddedDate = Table.AddColumn(PromotedHeaders, "month_start_date", each Date.FromText([audit_month] & "-01"), type date),
+				    ChangedType = Table.TransformColumnTypes(AddedDate, {{"audit_month", type text}, {"region", type text}, {"channel", type text}, {"sku_id", type text}, {"brand_sales_idr", type number}, {"category_sales_idr", type number}, {"stores_handling", Int64.Type}, {"total_universe_stores", Int64.Type}, {"handling_store_cat_sales_idr", type number}, {"brand_avg_price_per_unit", type number}, {"category_avg_price_per_unit", type number}})
+				in
+				    ChangedType
+

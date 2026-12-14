@@ -1,0 +1,293 @@
+table _Measures
+	lineageTag: 09225713-1433-5ce1-beb8-ca124d293f90
+
+	measure 'Secondary Cartons' = CALCULATE(SUM(fact_secondary_sales[qty_cartons]), fact_secondary_sales[is_returned] = 0)
+		formatString: #,0
+		displayFolder: 01 Commercial & P&L
+		lineageTag: c4f1bede-e670-5a32-a715-7f15a9f0b4a9
+
+	measure 'Secondary GSV (IDR)' = CALCULATE(SUM(fact_secondary_sales[gsv_idr]), fact_secondary_sales[is_returned] = 0)
+		formatString: #,0
+		displayFolder: 01 Commercial & P&L
+		lineageTag: 677fe04e-1686-5e1a-a2e0-487e0928c209
+
+	measure 'Total Trade Spend (IDR)' = CALCULATE(SUM(fact_secondary_sales[trade_spend_idr]), fact_secondary_sales[is_returned] = 0)
+		formatString: #,0
+		displayFolder: 01 Commercial & P&L
+		lineageTag: e50685b7-fa78-56a1-a516-3c47d490ae34
+
+	measure 'TTS % of GSV' = DIVIDE([Total Trade Spend (IDR)], [Secondary GSV (IDR)], 0)
+		formatString: 0.0%
+		displayFolder: 01 Commercial & P&L
+		lineageTag: b4a5724d-4133-5e0d-9873-3af4294304ce
+
+	measure 'Secondary NSV (IDR)' = CALCULATE(SUM(fact_secondary_sales[nsv_idr]), fact_secondary_sales[is_returned] = 0)
+		formatString: #,0
+		displayFolder: 01 Commercial & P&L
+		lineageTag: 06daec1b-4fbd-5a0f-8968-f606dddfdf23
+
+	measure 'Realization Rate' = DIVIDE([Secondary NSV (IDR)], [Secondary GSV (IDR)], 0)
+		formatString: 0.0%
+		displayFolder: 01 Commercial & P&L
+		lineageTag: 4ba4198c-863a-5ed2-8341-d7cbb8e275eb
+
+	measure 'Secondary COGS (IDR)' = SUMX(FILTER(fact_secondary_sales, fact_secondary_sales[is_returned] = 0), fact_secondary_sales[qty_cartons] * RELATED(dim_sku[cogs_per_carton]))
+		formatString: #,0
+		displayFolder: 01 Commercial & P&L
+		lineageTag: fee4b927-25c0-56cd-aa0d-625bd3f424a3
+
+	measure 'Gross Profit (IDR)' = [Secondary NSV (IDR)] - [Secondary COGS (IDR)]
+		formatString: #,0
+		displayFolder: 01 Commercial & P&L
+		lineageTag: cae9fdde-3114-5421-9230-30879ed6e036
+
+	measure 'Gross Margin %' = DIVIDE([Gross Profit (IDR)], [Secondary NSV (IDR)], 0)
+		formatString: 0.0%
+		displayFolder: 01 Commercial & P&L
+		lineageTag: edd9c1c4-1ea7-57e8-84c3-75e4058bf065
+
+	measure 'Return Rate %' = DIVIDE(CALCULATE(COUNTROWS(fact_secondary_sales), fact_secondary_sales[is_returned] = 1), COUNTROWS(fact_secondary_sales), 0)
+		formatString: 0.00%
+		displayFolder: 01 Commercial & P&L
+		lineageTag: a1dcb4c3-4c37-5a6f-a8d2-141f0793d936
+
+	measure 'Primary Cartons' = SUM(fact_primary_sales[cartons_sold])
+		formatString: #,0
+		displayFolder: 02 Stock Health
+		lineageTag: bcd051b3-e300-50c1-9ec2-4c02cd962934
+
+	measure 'P/S Ratio' = VAR LatestDt = MAX(fact_distributor_inventory[month_start_date]) VAR PrimM = CALCULATE([Primary Cartons], dim_calendar[year] = YEAR(LatestDt), dim_calendar[month] = MONTH(LatestDt)) VAR SecM = CALCULATE([Secondary Cartons], dim_calendar[year] = YEAR(LatestDt), dim_calendar[month] = MONTH(LatestDt)) RETURN DIVIDE(PrimM, SecM, 0)
+		formatString: 0.00
+		displayFolder: 02 Stock Health
+		lineageTag: 341a9ff2-4884-5eaf-90ff-2225f3bcb34a
+
+	measure 'Ending Stock Cartons' = VAR LatestDt = MAX(fact_distributor_inventory[month_start_date]) RETURN CALCULATE(SUM(fact_distributor_inventory[ending_stock_cartons]), fact_distributor_inventory[month_start_date] = LatestDt)
+		formatString: #,0
+		displayFolder: 02 Stock Health
+		lineageTag: b50b53a9-5a5b-5e49-a4a5-7e2564a3f8f8
+
+	measure 'SLOB Cartons' = VAR LatestDt = MAX(fact_distributor_inventory[month_start_date]) RETURN CALCULATE(SUM(fact_distributor_inventory[near_expiry_cartons]), fact_distributor_inventory[month_start_date] = LatestDt)
+		formatString: #,0
+		displayFolder: 02 Stock Health
+		lineageTag: dd0935be-74c7-54c8-a25d-ea042fc03a9c
+
+	measure 'SLOB %' = DIVIDE([SLOB Cartons], [Ending Stock Cartons], 0)
+		formatString: 0.0%
+		displayFolder: 02 Stock Health
+		lineageTag: 5bf62e56-6d93-520c-95dc-9ef38565dab3
+
+	measure 'SLOB COGS At-Risk (Rp Jt)' = VAR LatestDt = MAX(fact_distributor_inventory[month_start_date]) RETURN DIVIDE(SUMX(FILTER(fact_distributor_inventory, fact_distributor_inventory[month_start_date] = LatestDt), fact_distributor_inventory[near_expiry_cartons] * RELATED(dim_sku[cogs_per_carton])), 1000000, 0)
+		formatString: \R\p #,0.0\ \J\t
+		displayFolder: 02 Stock Health
+		lineageTag: 9143d19b-d5a8-5d54-aee0-b6b3f42a9732
+
+	measure 'Distributor DOH (Days)' = VAR LatestDt = MAX(fact_distributor_inventory[month_start_date]) VAR LatestSec = CALCULATE([Secondary Cartons], dim_calendar[year] = YEAR(LatestDt), dim_calendar[month] = MONTH(LatestDt)) RETURN DIVIDE([Ending Stock Cartons], DIVIDE(LatestSec, 30, 0), 0)
+		formatString: 0.0\ \d
+		displayFolder: 02 Stock Health
+		lineageTag: 10e706bd-c477-5699-84e3-6e25de678a93
+
+	measure 'Active Outlets (AO)' = CALCULATE(DISTINCTCOUNT(fact_secondary_sales[outlet_id]), fact_secondary_sales[is_returned] = 0)
+		formatString: #,0
+		displayFolder: 03 Sales Force
+		lineageTag: dbcfc174-dd9c-54a4-8381-f0b4c1310eea
+
+	measure 'Effective Calls (EC)' = CALCULATE(DISTINCTCOUNT(fact_secondary_sales[invoice_id]), fact_secondary_sales[is_returned] = 0)
+		formatString: #,0
+		displayFolder: 03 Sales Force
+		lineageTag: 4c7c228d-43dc-5896-bc2f-52d1ee338e19
+
+	measure 'Order Frequency' = DIVIDE([Effective Calls (EC)], [Active Outlets (AO)], 0)
+		formatString: 0.0
+		displayFolder: 03 Sales Force
+		lineageTag: 1c83ef00-9861-5063-950b-00be6b3b803f
+
+	measure 'Lines Per Bill (LPB)' = DIVIDE(CALCULATE(COUNTROWS(fact_secondary_sales), fact_secondary_sales[is_returned] = 0), [Effective Calls (EC)], 0)
+		formatString: 0.00
+		displayFolder: 03 Sales Force
+		lineageTag: 6e533e2f-8cf4-57a8-bc58-38842d9b6334
+
+	measure 'Drop Size (Rp Jt)' = DIVIDE([Secondary NSV (IDR)], [Effective Calls (EC)] * 1000000, 0)
+		formatString: \R\p #,0.00\ \J\t
+		displayFolder: 03 Sales Force
+		lineageTag: 014fbce4-f372-5c04-a57f-bc5933278a55
+
+	measure 'Drop Size (IDR)' = DIVIDE([Secondary NSV (IDR)], [Effective Calls (EC)], 0)
+		formatString: #,0
+		displayFolder: 03 Sales Force
+		lineageTag: 9ccb583b-f646-5e5f-99a4-1e4bca2b5435
+
+	measure 'Value Share %' = DIVIDE(SUM(fact_market_audit[brand_sales_idr]), SUM(fact_market_audit[category_sales_idr]), 0)
+		formatString: 0.0%
+		displayFolder: 04 NielsenIQ
+		lineageTag: 43c6c668-33d0-51de-879c-d3a89785cb29
+
+	measure 'Numeric Distribution (ND %)' = DIVIDE(SUM(fact_market_audit[stores_handling]), SUM(fact_market_audit[total_universe_stores]), 0)
+		formatString: 0.0%
+		displayFolder: 04 NielsenIQ
+		lineageTag: ef845131-1bc6-5cd6-a3a4-5e1896b14259
+
+	measure 'Weighted Distribution (WD %)' = DIVIDE(SUM(fact_market_audit[handling_store_cat_sales_idr]), SUM(fact_market_audit[category_sales_idr]), 0)
+		formatString: 0.0%
+		displayFolder: 04 NielsenIQ
+		lineageTag: 7d0c2dfa-421a-58e1-bd26-7eb8b39bc20c
+
+	measure 'Share in Handlers (SIH %)' = DIVIDE([Value Share %], [Weighted Distribution (WD %)], 0)
+		formatString: 0.0%
+		displayFolder: 04 NielsenIQ
+		lineageTag: 80dae644-94cc-5de0-8efd-ea01ed3fdea5
+
+	measure 'Category Sales (Rp M)' = DIVIDE(SUM(fact_market_audit[category_sales_idr]), 1000000000, 0)
+		formatString: \R\p #,0.0\ \M
+		displayFolder: 04 NielsenIQ
+		lineageTag: 9f6d786e-bb7e-5e98-b12f-b8505562e680
+
+	measure 'NSV LY (IDR)' = VAR CurYear = MAX(dim_calendar[year]) RETURN CALCULATE([Secondary NSV (IDR)], dim_calendar[year] = CurYear - 1)
+		formatString: #,0
+		displayFolder: 05 RGM
+		lineageTag: 9197ae29-ed9b-5777-9b58-6e562ebdd510
+
+	measure 'Qty LY (Cartons)' = VAR CurYear = MAX(dim_calendar[year]) RETURN CALCULATE([Secondary Cartons], dim_calendar[year] = CurYear - 1)
+		formatString: #,0
+		displayFolder: 05 RGM
+		lineageTag: 99c5bdb2-6ff1-5064-bd40-6bd1a1f2d200
+
+	measure 'PVM Volume Effect' = VAR CurYear = MAX(dim_calendar[year]) VAR Q1 = CALCULATE([Secondary Cartons], dim_calendar[year] = CurYear) VAR Q0 = CALCULATE([Secondary Cartons], dim_calendar[year] = CurYear - 1) VAR R0 = CALCULATE([Secondary NSV (IDR)], dim_calendar[year] = CurYear - 1) VAR AvgP0 = DIVIDE(R0, Q0, 0) RETURN IF(Q0 > 0, (Q1 - Q0) * AvgP0, BLANK())
+		formatString: #,0
+		displayFolder: 05 RGM
+		lineageTag: 813bb048-94c0-5c72-b776-940129b132f8
+
+	measure 'PVM Mix Effect' = VAR CurYear = MAX(dim_calendar[year]) VAR Q0Tot = CALCULATE([Secondary Cartons], dim_calendar[year] = CurYear - 1) VAR R0Tot = CALCULATE([Secondary NSV (IDR)], dim_calendar[year] = CurYear - 1) VAR AvgP0 = DIVIDE(R0Tot, Q0Tot, 0) RETURN IF(Q0Tot > 0, SUMX(VALUES(dim_sku[sku_id]), VAR Q1 = CALCULATE([Secondary Cartons], dim_calendar[year] = CurYear) VAR Q0 = CALCULATE([Secondary Cartons], dim_calendar[year] = CurYear - 1) VAR R0 = CALCULATE([Secondary NSV (IDR)], dim_calendar[year] = CurYear - 1) VAR P0i = DIVIDE(R0, Q0, 0) RETURN IF(Q1 > 0 && Q0 > 0, Q1 * (P0i - AvgP0), 0)), BLANK())
+		formatString: #,0
+		displayFolder: 05 RGM
+		lineageTag: 340c2813-0121-533b-a588-2c45c9a1ae7a
+
+	measure 'PVM Price Effect' = VAR CurYear = MAX(dim_calendar[year]) VAR Q0Tot = CALCULATE([Secondary Cartons], dim_calendar[year] = CurYear - 1) RETURN IF(Q0Tot > 0, SUMX(VALUES(dim_sku[sku_id]), VAR Q1 = CALCULATE([Secondary Cartons], dim_calendar[year] = CurYear) VAR Q0 = CALCULATE([Secondary Cartons], dim_calendar[year] = CurYear - 1) VAR R1 = CALCULATE([Secondary NSV (IDR)], dim_calendar[year] = CurYear) VAR R0 = CALCULATE([Secondary NSV (IDR)], dim_calendar[year] = CurYear - 1) VAR P1i = DIVIDE(R1, Q1, 0) VAR P0i = DIVIDE(R0, Q0, 0) RETURN IF(Q1 > 0 && Q0 > 0, Q1 * (P1i - P0i), 0)), BLANK())
+		formatString: #,0
+		displayFolder: 05 RGM
+		lineageTag: 804a1bf1-ecce-5285-8af8-24f9d7390f71
+
+	measure 'Promo Incremental GP' = SUMX(CROSSJOIN(VALUES(dim_outlet[channel]), VALUES(dim_sku[sku_id])), VAR PromoLines = CALCULATE(COUNTROWS(fact_secondary_sales), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 1, dim_calendar[hijri_ramadan_week] = "NORMAL") VAR PromoCtn = CALCULATE(SUM(fact_secondary_sales[qty_cartons]), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 1, dim_calendar[hijri_ramadan_week] = "NORMAL") VAR BaseLines = CALCULATE(COUNTROWS(fact_secondary_sales), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 0, dim_calendar[hijri_ramadan_week] = "NORMAL") VAR BaseCtn = CALCULATE(SUM(fact_secondary_sales[qty_cartons]), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 0, dim_calendar[hijri_ramadan_week] = "NORMAL") VAR BaseGP = CALCULATE([Gross Profit (IDR)], fact_secondary_sales[promo_flag] = 0, dim_calendar[hijri_ramadan_week] = "NORMAL") VAR ExpBase = DIVIDE(BaseCtn, BaseLines, 0) * PromoLines VAR BaseGPUnit = DIVIDE(BaseGP, BaseCtn, 0) RETURN IF(PromoLines > 0 && BaseLines > 0, (PromoCtn - ExpBase) * BaseGPUnit, 0))
+		formatString: #,0
+		displayFolder: 05 RGM
+		lineageTag: 2e2d9b5b-d716-57ae-9263-f07d9147d699
+
+	measure 'Promo Incremental Spend' = SUMX(CROSSJOIN(VALUES(dim_outlet[channel]), VALUES(dim_sku[sku_id])), VAR PromoLines = CALCULATE(COUNTROWS(fact_secondary_sales), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 1, dim_calendar[hijri_ramadan_week] = "NORMAL") VAR PromoTTS = CALCULATE(SUM(fact_secondary_sales[trade_spend_idr]), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 1, dim_calendar[hijri_ramadan_week] = "NORMAL") VAR BaseLines = CALCULATE(COUNTROWS(fact_secondary_sales), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 0, dim_calendar[hijri_ramadan_week] = "NORMAL") VAR BaseTTS = CALCULATE(SUM(fact_secondary_sales[trade_spend_idr]), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 0, dim_calendar[hijri_ramadan_week] = "NORMAL") RETURN IF(PromoLines > 0 && BaseLines > 0, PromoTTS - (DIVIDE(BaseTTS, BaseLines, 0) * PromoLines), 0))
+		formatString: #,0
+		displayFolder: 05 RGM
+		lineageTag: 02550a4b-2c77-5cda-b275-b222cdbe18af
+
+	measure 'Promo ROI' = DIVIDE([Promo Incremental GP], [Promo Incremental Spend], 0)
+		formatString: 0.00\x
+		displayFolder: 05 RGM
+		lineageTag: 0f05d8b8-3781-5ff0-9819-845239ed5dc1
+
+	measure 'NSV (Rp M)' = DIVIDE([Secondary NSV (IDR)], 1000000000, 0)
+		formatString: \R\p #,0.00\ \M
+		displayFolder: 06 Executive Display
+		lineageTag: 7b5ebaf4-78ea-550c-8b0f-d0ecd9f27c83
+
+	measure 'GSV (Rp M)' = DIVIDE([Secondary GSV (IDR)], 1000000000, 0)
+		formatString: \R\p #,0.00\ \M
+		displayFolder: 06 Executive Display
+		lineageTag: e4a71075-54ce-52e7-929a-c22832ae4557
+
+	measure 'TTS (Rp M)' = DIVIDE([Total Trade Spend (IDR)], 1000000000, 0)
+		formatString: \R\p #,0.00\ \M
+		displayFolder: 06 Executive Display
+		lineageTag: cb8bfe2d-e1ae-58e6-8808-8dcb99023081
+
+	measure 'Gross Profit (Rp M)' = DIVIDE([Gross Profit (IDR)], 1000000000, 0)
+		formatString: \R\p #,0.00\ \M
+		displayFolder: 06 Executive Display
+		lineageTag: 932917c1-8040-5135-9fd6-adfa35e28660
+
+	measure 'PVM Bridge (Rp M)' = DIVIDE(SWITCH(SELECTEDVALUE(dim_pvm_bridge[step_order]), 1, [NSV LY (IDR)], 2, [PVM Volume Effect], 3, [PVM Mix Effect], 4, [PVM Price Effect], BLANK()), 1000000000, 0)
+		formatString: +#,0.00\ \M;-#,0.00\ \M;0.00\ \M
+		displayFolder: 06 Executive Display
+		lineageTag: 3577b03b-579e-5fc6-b194-1890df71767d
+
+	measure 'P&L Waterfall (Rp M)' = DIVIDE(SWITCH(SELECTEDVALUE(dim_pnl_bridge[step_order]), 1, [Secondary GSV (IDR)], 2, -[Total Trade Spend (IDR)], 3, -[Secondary COGS (IDR)], BLANK()), 1000000000, 0)
+		formatString: +#,0.00\ \M;-#,0.00\ \M;0.00\ \M
+		displayFolder: 06 Executive Display
+		lineageTag: 822990dc-9ddc-5e8c-94f3-4d8220aecfac
+
+	measure 'NSV YoY %' = VAR CurY = MAX(dim_calendar[year]) VAR R1 = CALCULATE([Secondary NSV (IDR)], dim_calendar[year] = CurY) VAR R0 = CALCULATE([Secondary NSV (IDR)], dim_calendar[year] = CurY - 1) RETURN IF(R0 > 0, DIVIDE(R1 - R0, R0, 0), BLANK())
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 06 Executive Display
+		lineageTag: 9a993f78-0a4d-57f6-b696-fa3bc066b1fb
+
+	measure 'KPI Sub: NSV YoY' = VAR CurY = MAX(dim_calendar[year]) VAR R1 = CALCULATE([Secondary NSV (IDR)], dim_calendar[year] = CurY) VAR R0 = CALCULATE([Secondary NSV (IDR)], dim_calendar[year] = CurY - 1) VAR DiffM = DIVIDE(R1 - R0, 1000000000, 0) VAR Pct = DIVIDE(R1 - R0, R0, 0) RETURN IF(R0 > 0, IF(Pct >= 0, "▲ +", "▼ ") & FORMAT(Pct, "0.0%") & " vs LY (" & FORMAT(DiffM, "+0.00;-0.00") & " M)", "Base Year Selected")
+		displayFolder: 07 Conditional & Labels
+		lineageTag: 678d90dc-cf6c-55b5-8080-a0d13928b6fd
+
+	measure 'KPI Sub: Gross Margin' = "Gross Profit Rp " & FORMAT([Gross Profit (Rp M)], "#,0.00") & " M  ·  Target ≥ 50%"
+		displayFolder: 07 Conditional & Labels
+		lineageTag: e10e70f2-2cf8-5787-ad1e-9cc881e7880d
+
+	measure 'KPI Sub: TTS Ratio' = "Trade Spend Rp " & FORMAT([TTS (Rp M)], "#,0.00") & " M  ·  Guardrail ≤ 10%"
+		displayFolder: 07 Conditional & Labels
+		lineageTag: 90a46156-1239-59f6-86ef-6c7d78344412
+
+	measure 'KPI Sub: Cartons Vol' = "Active Outlets: " & FORMAT([Active Outlets (AO)], "#,0") & "  ·  LPB " & FORMAT([Lines Per Bill (LPB)], "0.00")
+		displayFolder: 07 Conditional & Labels
+		lineageTag: 0389ab04-2ab6-52ab-8388-0ed7aa13f7cb
+
+	measure 'KPI Sub: Returns' = "Sanitized Net of Returns  ·  Guardrail < 2.0%"
+		displayFolder: 07 Conditional & Labels
+		lineageTag: 26746d1d-5909-5144-bc04-94900e910e8b
+
+	measure 'KPI Sub: Primary' = "Ending Stock: " & FORMAT([Ending Stock Cartons], "#,0") & " ctn (Latest Mo)"
+		displayFolder: 07 Conditional & Labels
+		lineageTag: d09f40a9-1f73-572f-a900-9e250600a9ab
+
+	measure 'KPI Sub: PS Ratio' = "Latest Month  ·  Healthy Band 0.95 – 1.05"
+		displayFolder: 07 Conditional & Labels
+		lineageTag: 7d41ffef-5493-50af-8e5c-2e675a2ec5e0
+
+	measure 'KPI Sub: DOH' = "Java 14–21d  |  Outer Java 25–35d"
+		displayFolder: 07 Conditional & Labels
+		lineageTag: 488659ff-7071-54c5-9572-1fe4451128a3
+
+	measure 'KPI Sub: SLOB' = "COGS At-Risk: Rp " & FORMAT([SLOB COGS At-Risk (Rp Jt)], "#,0.0") & " Jt"
+		displayFolder: 07 Conditional & Labels
+		lineageTag: e3b5cd90-a3ea-51d7-8d1b-f0779b5c3b3b
+
+	measure 'KPI Sub: GSV' = "Realization Rate: " & FORMAT([Realization Rate], "0.0%") & " (NSV / GSV)"
+		displayFolder: 07 Conditional & Labels
+		lineageTag: 22036106-c529-5782-9b8d-7b240bf33420
+
+	measure 'KPI Sub: Promo ROI' = "Breakeven 1.00x  ·  MT 0.38x Value-Destroying"
+		displayFolder: 07 Conditional & Labels
+		lineageTag: db64ca8b-1714-547a-b122-65390c6be742
+
+	measure 'DOH Alert Color' = VAR d = [Distributor DOH (Days)] RETURN SWITCH(TRUE(), d > 30, "#D92D46", d < 12, "#D92D46", d > 25 || d < 15, "#D97706", "#0D9488")
+		displayFolder: 07 Conditional & Labels
+		lineageTag: df825e5c-02f9-5e45-9edd-859c410d3851
+
+	measure 'DOH Alert Status' = VAR d = [Distributor DOH (Days)] RETURN SWITCH(TRUE(), d > 30, "▲ STUFFING", d < 12, "▼ OOS RISK", d > 25 || d < 15, "● WATCH", "✓ HEALTHY")
+		displayFolder: 07 Conditional & Labels
+		lineageTag: 7b75ce80-94db-58a2-8fb3-8ff0e839bb42
+
+	measure 'Promo ROI Color' = VAR r = [Promo ROI] RETURN SWITCH(TRUE(), r < 1.0, "#D92D46", r < 1.3, "#D97706", "#10B981")
+		displayFolder: 07 Conditional & Labels
+		lineageTag: 7f0ce5b7-4457-54f2-a3db-4897111608d7
+
+	measure 'Promo ROI Status' = VAR r = [Promo ROI] RETURN SWITCH(TRUE(), r < 1.0, "▼ AUDIT PROMO", r < 1.3, "● MARGINAL", "✓ SCALE")
+		displayFolder: 07 Conditional & Labels
+		lineageTag: 130e9d88-b1fd-591c-a299-d53162c7918e
+
+	column _Placeholder
+		dataType: string
+		isHidden
+		lineageTag: be2c2279-ce72-59a5-9eca-3ec4dc868847
+		summarizeBy: none
+		sourceColumn: _Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table({"_Placeholder"}, {})
+				in
+				    Source
+

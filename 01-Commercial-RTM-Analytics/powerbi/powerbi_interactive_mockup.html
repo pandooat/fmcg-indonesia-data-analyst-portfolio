@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Power BI Interactive Dashboard — FMCG Indonesia Commercial, RTM &amp; RGM</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--background, #ffffff);
+    color: var(--foreground, #171717);
+    font-family: var(--font-sans, 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scoped Emerald Analytics Power BI Screen Mockup */
+  .pbi-app {
+    --pbi-canvas: #F3F8F6;
+    --pbi-dark: #0B1F1A;
+    --pbi-dark2: #122E27;
+    --pbi-card: #FFFFFF;
+    --pbi-tint: #E3F4EE;
+    --pbi-soft: #D2F0E6;
+    --pbi-teal: #0D9488;
+    --pbi-teal-d: #0F766E;
+    --pbi-emerald: #10B981;
+    --pbi-emerald-hi: #34D399;
+    --pbi-rose: #D92D46;
+    --pbi-rose-bg: #FDECEE;
+    --pbi-amber: #D97706;
+    --pbi-amber-bg: #FEF3C7;
+    --pbi-ink: #0B1F1A;
+    --pbi-body: #1E352F;
+    --pbi-muted: #476059;
+    --pbi-border: #D6E7E0;
+    --pbi-gold: #F2C811;
+
+    background: var(--pbi-canvas);
+    color: var(--pbi-ink);
+    border-radius: var(--radius, 12px);
+    overflow: hidden;
+    border: 1px solid var(--pbi-border);
+  }
+
+  /* Power BI Top Chrome */
+  .pbi-topbar {
+    background: linear-gradient(135deg, #0E2B23 0%, var(--pbi-dark) 100%);
+    color: #F7FAF9;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 3px solid var(--pbi-teal);
+  }
+  .pbi-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .pbi-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(242, 200, 17, 0.14);
+    border: 1px solid rgba(242, 200, 17, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .pbi-title {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    line-height: 1.15;
+  }
+  .pbi-sub {
+    font-size: 12px;
+    color: #A7CFC2;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .pbi-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pbi-tab {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: #D7EAE3;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pbi-tab:hover {
+    background: rgba(16, 185, 129, 0.2);
+    color: #FFFFFF;
+  }
+  .pbi-tab.active {
+    background: var(--pbi-teal);
+    border-color: var(--pbi-emerald-hi);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
+  }
+
+  /* Slicer Bar */
+  .pbi-slicers {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--pbi-border);
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .slicer-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .slicer-lbl {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--pbi-muted);
+    margin-right: 4px;
+  }
+  .slicer-btn {
+    appearance: none;
+    border: 1px solid var(--pbi-border);
+    background: #F7FBFA;
+    color: var(--pbi-body);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .slicer-btn:hover { border-color: var(--pbi-teal); color: var(--pbi-teal-d); }
+  .slicer-btn.active {
+    background: var(--pbi-dark);
+    border-color: var(--pbi-dark);
+    color: var(--pbi-emerald-hi);
+  }
+  .slicer-pill-info {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--pbi-teal-d);
+    background: var(--pbi-tint);
+    border: 1px solid #B7DDD0;
+    padding: 4px 10px;
+    border-radius: 99px;
+  }
+
+  /* Canvas */
+  .pbi-canvas {
+    padding: 16px 18px 18px 18px;
+  }
+  .pbi-page { display: none; flex-direction: column; gap: 14px; }
+  .pbi-page.active { display: flex; }
+
+  /* KPI Strip */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .kpi-card {
+    background: var(--pbi-card);
+    border: 1px solid var(--pbi-border);
+    border-top: 4px solid var(--pbi-teal);
+    border-radius: 12px;
+    padding: 11px 13px;
+    box-shadow: 0 3px 10px rgba(11, 31, 26, 0.04);
+  }
+  .kpi-card.rose { border-top-color: var(--pbi-rose); }
+  .kpi-card.amber { border-top-color: var(--pbi-amber); }
+  .kpi-k { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--pbi-muted); }
+  .kpi-v { font-size: 23px; font-weight: 900; letter-spacing: -0.03em; color: var(--pbi-ink); margin: 3px 0 2px 0; }
+  .kpi-card.rose .kpi-v { color: var(--pbi-rose); }
+  .kpi-card.amber .kpi-v { color: var(--pbi-amber); }
+  .kpi-s { font-size: 11.5px; font-weight: 600; color: var(--pbi-muted); }
+  .kpi-s b { color: var(--pbi-teal-d); }
+  .kpi-card.rose .kpi-s b { color: var(--pbi-rose); }
+
+  /* Grid Panels */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 14px;
+  }
+  .grid-2-eq {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 760px) {
+    .grid-2, .grid-2-eq { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--pbi-card);
+    border: 1px solid var(--pbi-border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 14px rgba(11, 31, 26, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--pbi-ink);
+    letter-spacing: -0.015em;
+  }
+  .panel-sub {
+    font-size: 12px;
+    color: var(--pbi-muted);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: var(--pbi-tint);
+    color: var(--pbi-teal-d);
+    white-space: nowrap;
+  }
+  .badge.rose { background: var(--pbi-rose-bg); color: var(--pbi-rose); }
+  .badge.amber { background: var(--pbi-amber-bg); color: #92400E; }
+
+  /* Insight Callout */
+  .insight-bar {
+    background: var(--pbi-tint);
+    border: 1px solid #B7DDD0;
+    border-left: 4px solid var(--pbi-teal);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--pbi-ink);
+    line-height: 1.38;
+  }
+  .insight-bar.rose {
+    background: var(--pbi-rose-bg);
+    border-color: #F7C5CC;
+    border-left-color: var(--pbi-rose);
+  }
+  .insight-bar strong { color: var(--pbi-teal-d); font-weight: 800; }
+  .insight-bar.rose strong { color: var(--pbi-rose); }
+
+  /* Bookmark Toggle */
+  .bm-toggle {
+    display: inline-flex;
+    background: #EDF5F2;
+    border: 1px solid var(--pbi-border);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .bm-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--pbi-muted);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .bm-btn.active {
+    background: var(--pbi-teal);
+    color: #FFFFFF;
+  }
+
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; }
+  table.pbi-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.pbi-tbl th {
+    background: var(--pbi-dark);
+    color: #F7FAF9;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: left;
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+  table.pbi-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--pbi-border);
+    font-weight: 600;
+    color: var(--pbi-body);
+    white-space: nowrap;
+  }
+  table.pbi-tbl tr:hover td { background: #F5FAF8; }
+  table.pbi-tbl tr.row-bad td { background: #FFF6F7; color: var(--pbi-rose); }
+  table.pbi-tbl td.num, table.pbi-tbl th.num { text-align: right; }
+
+  /* Channel Mix Bars */
+  .ch-list { display: flex; flex-direction: column; gap: 9px; }
+  .ch-row { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; border-radius: 8px; transition: background 0.15s; }
+  .ch-row.hl { background: var(--pbi-tint); }
+  .ch-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--pbi-ink); }
+  .ch-meta { font-size: 11.5px; color: var(--pbi-muted); font-weight: 600; }
+  .ch-track { height: 10px; background: #EAF2EF; border-radius: 99px; overflow: hidden; }
+  .ch-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
+
+  /* What-If Sliders */
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 720px) { .sim-grid { grid-template-columns: 1fr; } }
+  .sim-box {
+    background: #F6FAF8;
+    border: 1px solid var(--pbi-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sim-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .sim-lbl { font-size: 12.5px; font-weight: 800; color: var(--pbi-ink); }
+  .sim-val { font-family: var(--font-mono, monospace); font-size: 15px; font-weight: 800; color: var(--pbi-teal-d); }
+  input[type="range"].pbi-range {
+    width: 100%;
+    accent-color: #0D9488;
+    cursor: pointer;
+  }
+  .sim-out {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pbi-body);
+    background: #FFFFFF;
+    border: 1px solid #C8E2D8;
+    border-radius: 8px;
+    padding: 7px 10px;
+  }
+  .sim-out strong { color: var(--pbi-teal-d); }
+  .sim-out strong.bad { color: var(--pbi-rose); }
+
+  /* Scatter Tooltip */
+  .scatter-wrap { position: relative; }
+  .scatter-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--pbi-dark);
+    color: #F7FAF9;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    opacity: 0;
+    transition: opacity 0.12s ease;
+    z-index: 10;
+    white-space: nowrap;
+  }
+
+  /* Power BI Bottom Page Strip */
+  .pbi-footer {
+    background: #E9F2EE;
+    border-top: 1px solid var(--pbi-border);
+    padding: 0 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pbi-foot-tabs { display: flex; gap: 2px; }
+  .pbi-ftab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--pbi-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 9px 13px;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+  }
+  .pbi-ftab.active {
+    background: #FFFFFF;
+    color: var(--pbi-ink);
+    border-bottom-color: var(--pbi-teal);
+  }
+  .pbi-foot-meta {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--pbi-muted);
+    padding: 6px 4px;
+  }
+
+  svg.chart-svg { width: 100%; height: auto; display: block; }
+</style>
+</head>
+<body>
+
+<div class="pbi-app" id="pbiApp">
+  <!-- TOP POWER BI BAR -->
+  <header class="pbi-topbar">
+    <div class="pbi-brand">
+      <div class="pbi-logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="13" width="4.5" height="8" rx="1.2" fill="#F2C811" opacity="0.65"/>
+          <rect x="9.7" y="8" width="4.5" height="13" rx="1.2" fill="#F2C811" opacity="0.85"/>
+          <rect x="16.5" y="3" width="4.5" height="18" rx="1.2" fill="#F2C811"/>
+        </svg>
+      </div>
+      <div>
+        <div class="pbi-title">Power BI · FMCG Indonesia Commercial, RTM &amp; RGM Suite</div>
+        <div class="pbi-sub">Star Schema (7 CSV · 61,209 Tx · Net of Returns) · FY 2024–2025 Verified SQLite Metrics</div>
+      </div>
+    </div>
+    <nav class="pbi-nav" aria-label="Halaman Dashboard">
+      <button class="pbi-tab active" data-page="p1">1. Exec Commercial</button>
+      <button class="pbi-tab" data-page="p2">2. RTM &amp; Stock Health</button>
+      <button class="pbi-tab" data-page="p3">3. RGM &amp; What-If</button>
+    </nav>
+  </header>
+
+  <!-- ==================== PAGE 1: EXECUTIVE COMMERCIAL ==================== -->
+  <div class="pbi-page active" id="page-p1">
+    <div class="pbi-slicers">
+      <div class="slicer-group" id="p1ChannelSlicer">
+        <span class="slicer-lbl">Channel Slicer:</span>
+        <button class="slicer-btn active" data-ch="ALL">All Channels</button>
+        <button class="slicer-btn" data-ch="Modern Trade">Modern Trade</button>
+        <button class="slicer-btn" data-ch="E-Commerce">E-Commerce</button>
+        <button class="slicer-btn" data-ch="General Trade">General Trade</button>
+      </div>
+      <span class="slicer-pill-info">Filter Aktif: is_returned = 0 · FY 2025</span>
+    </div>
+
+    <div class="pbi-canvas">
+      <div class="kpi-row" id="p1Kpis">
+        <div class="kpi-card">
+          <div class="kpi-k">Secondary NSV (2025)</div>
+          <div class="kpi-v" id="kpiNsv">Rp57.89 M</div>
+          <div class="kpi-s" id="kpiNsvSub"><b>+16.1% YoY</b> vs Rp49.87 M</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-k">Gross Margin %</div>
+          <div class="kpi-v" id="kpiGm">50.8%</div>
+          <div class="kpi-s" id="kpiGmSub"><b>Net of Returns</b> &amp; COGS</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-k">TTS % of GSV</div>
+          <div class="kpi-v" id="kpiTts">8.9%</div>
+          <div class="kpi-s" id="kpiTtsSub">Realization <b>91.1%</b></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-k">Equalized Volume</div>
+          <div class="kpi-v" id="kpiVol">1,435 T/KL</div>
+          <div class="kpi-s" id="kpiVolSub"><b>209,443</b> Cartons Clean</div>
+        </div>
+        <div class="kpi-card rose">
+          <div class="kpi-k">Returns Filtered</div>
+          <div class="kpi-v">1.47%</div>
+          <div class="kpi-s"><b>453 lines</b> (Rp0.89 M disaring)</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <!-- PVM Bridge Waterfall -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Price-Volume-Mix (PVM) Bridge: 2024 → 2025 (Rp Miliar)</div>
+              <div class="panel-sub">Volume sehat menyumbang 52% pertumbuhan (+Rp4.18 M) · Selisih rekonsiliasi tepat Rp0</div>
+            </div>
+            <span class="badge">Check Diff: Rp0</span>
+          </div>
+          <svg class="chart-svg" id="svgPvm" viewBox="0 0 600 260"></svg>
+        </section>
+
+        <!-- Channel Mix & Margin -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Channel &amp; Sub-Channel Mix (2025 NSV)</div>
+              <div class="panel-sub">Klik slicer di atas untuk sorot kontribusi &amp; TTS per channel</div>
+            </div>
+            <span class="badge">Rp57.89 M</span>
+          </div>
+          <div class="ch-list" id="chMixList"></div>
+        </section>
+      </div>
+
+      <!-- Ramadan Alignment Interactive Bookmark -->
+      <section class="panel" style="margin-top:14px;">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Indonesia Seasonality Bookmark: Ramadan &amp; Lebaran (2024 vs 2025)</div>
+            <div class="panel-sub" id="ramadanSub">Lebaran maju 10 hari (10 Apr 2024 → 31 Mar 2025). Bandingkan Masehi vs Hijriah-Aligned:</div>
+          </div>
+          <div class="bm-toggle" id="ramadanToggle">
+            <button class="bm-btn active" data-mode="hijri">View B: Hijriah-Aligned (MNC)</button>
+            <button class="bm-btn" data-mode="greg">View A: Masehi (Distorted)</button>
+          </div>
+        </div>
+        <svg class="chart-svg" id="svgRamadan" viewBox="0 0 920 230"></svg>
+        <div class="insight-bar" id="ramadanInsight">
+          <strong>Executive Insight (Hijriah-Aligned):</strong> Secara <strong>apples-to-apples</strong>, puncak belanja Ramadan 2025 justru tumbuh kuat (R-1 <strong>+36.1%</strong>, W1 <strong>+25.4%</strong>, W4 <strong>+17.7%</strong>, Lebaran <strong>+32.8%</strong>), sejalan dengan YTD Jan–Apr <strong>+13.3%</strong>.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: RTM, ND/WD & STOCK HEALTH ==================== -->
+  <div class="pbi-page" id="page-p2">
+    <div class="pbi-slicers">
+      <div class="slicer-group" id="p2ZoneSlicer">
+        <span class="slicer-lbl">Geo Zone:</span>
+        <button class="slicer-btn active" data-zone="ALL">All Indonesia</button>
+        <button class="slicer-btn" data-zone="Java">Java (Ideal 14–21d)</button>
+        <button class="slicer-btn" data-zone="Outer">Outer Java (Ideal 25–35d)</button>
+      </div>
+      <div class="slicer-group" id="p2StatusSlicer">
+        <span class="slicer-lbl">Alert:</span>
+        <button class="slicer-btn active" data-st="ALL">All Status</button>
+        <button class="slicer-btn" data-st="STUFFING">Channel Stuffing (2)</button>
+        <button class="slicer-btn" data-st="OOS">OOS Risk (1)</button>
+        <button class="slicer-btn" data-st="HEALTHY">Healthy (4)</button>
+      </div>
+    </div>
+
+    <div class="pbi-canvas">
+      <div class="kpi-row">
+        <div class="kpi-card rose">
+          <div class="kpi-k">Channel Stuffing Alert</div>
+          <div class="kpi-v">2 Regions</div>
+          <div class="kpi-s"><b>Jatim (44.6d)</b> &amp; <b>Jabar (41.2d)</b></div>
+        </div>
+        <div class="kpi-card rose">
+          <div class="kpi-k">SLOB COGS At-Risk</div>
+          <div class="kpi-v">Rp173.1 Jt</div>
+          <div class="kpi-s">SLOB <b>15.8% Jatim</b> &amp; 13.8% Jabar</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-k">Critical OOS Risk</div>
+          <div class="kpi-v">6.8 Hari</div>
+          <div class="kpi-s"><b>Kalimantan</b> (P/S 0.74 · target 25–35d)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-k">WD Expansion Upside</div>
+          <div class="kpi-v">+Rp4.56 M/th</div>
+          <div class="kpi-s">Sumatera &amp; Sulawesi <b>SIH 32–34%</b></div>
+        </div>
+      </div>
+
+      <div class="grid-2-eq" style="margin-top:14px;">
+        <!-- DOH & P/S Ratio Horizontal Bar -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Distributor Stock Health: DOH &amp; P/S Ratio (Des 2025)</div>
+              <div class="panel-sub">Garis merah: batas Channel Stuffing (30 hr) · Garis amber: batas OOS (12 hr)</div>
+            </div>
+            <span class="badge rose">3 Alerts Active</span>
+          </div>
+          <svg class="chart-svg" id="svgDoh" viewBox="0 0 540 285"></svg>
+        </section>
+
+        <!-- WD vs SIH Scatter Matrix -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">NielsenIQ Matrix: Weighted Dist (WD) vs Share in Handlers (SIH)</div>
+              <div class="panel-sub">Arahkan kursor ke titik untuk lihat ND, WD, SIH, Price Index, &amp; Upside Rp</div>
+            </div>
+            <span class="badge">Hover Interaktif</span>
+          </div>
+          <div class="scatter-wrap">
+            <svg class="chart-svg" id="svgScatter" viewBox="0 0 540 285"></svg>
+            <div class="scatter-tip" id="scatterTip"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sales Force Productivity Scorecard -->
+      <section class="panel" style="margin-top:14px;">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Sales Force &amp; Channel Productivity Scorecard (Q4 2025 · SFA / DMS)</div>
+            <div class="panel-sub">Perbedaan jelas Active Outlet (AO) vs Effective Call (EC), LPB, &amp; Drop Size per Sub-Channel</div>
+          </div>
+          <span class="badge">Target LPB Warung: 1.67 → 2.2</span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="pbi-tbl">
+            <thead>
+              <tr>
+                <th>Channel</th>
+                <th>Sub-Channel</th>
+                <th class="num">Active Outlets (AO)</th>
+                <th class="num">Effective Calls (EC)</th>
+                <th class="num">Freq (EC/AO)</th>
+                <th class="num">LPB (SKU/Inv)</th>
+                <th class="num">Drop Size (Rp Jt)</th>
+                <th class="num">Q4 NSV (Rp M)</th>
+              </tr>
+            </thead>
+            <tbody id="sfTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3: RGM PROMO ROI & WHAT-IF SIMULATOR ==================== -->
+  <div class="pbi-page" id="page-p3">
+    <div class="pbi-slicers">
+      <div class="slicer-group">
+        <span class="slicer-lbl">Metodologi RGM:</span>
+        <span class="slicer-pill-info">Clean Non-Ramadan Baseline (Per-Invoice-Line) · FY 2025</span>
+      </div>
+      <span class="slicer-pill-info" style="background:#FDECEE;color:#D92D46;border-color:#F7C5CC;">MT Promo ROI: 0.38x (Value Destroying)</span>
+    </div>
+
+    <div class="pbi-canvas">
+      <div class="grid-2-eq">
+        <!-- Promo Lift vs ROI Chart -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Trade Promo Effectiveness: Gross Lift % vs Promo ROI</div>
+              <div class="panel-sub">Modern Trade diskon terlalu dalam (TTS 27.0%) → ROI anjlok ke 0.38x</div>
+            </div>
+            <span class="badge rose">Rugi MT: -Rp215.1 Jt</span>
+          </div>
+          <svg class="chart-svg" id="svgPromo" viewBox="0 0 540 245"></svg>
+          <div class="tbl-wrap">
+            <table class="pbi-tbl">
+              <thead>
+                <tr>
+                  <th>Channel</th>
+                  <th class="num">TTS %</th>
+                  <th class="num">Lift</th>
+                  <th class="num">Inc. GP</th>
+                  <th class="num">Inc. Spend</th>
+                  <th class="num">ROI</th>
+                  <th>Verdict</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>General Trade</td><td class="num">11.9%</td><td class="num">+46.5%</td><td class="num">Rp244.1 Jt</td><td class="num">Rp141.8 Jt</td><td class="num"><strong>1.72x</strong></td><td><span class="badge">PROFITABLE</span></td>
+                </tr>
+                <tr>
+                  <td>E-Commerce</td><td class="num">18.8%</td><td class="num">+86.5%</td><td class="num">Rp485.8 Jt</td><td class="num">Rp314.3 Jt</td><td class="num"><strong>1.55x</strong></td><td><span class="badge">PROFITABLE</span></td>
+                </tr>
+                <tr class="row-bad">
+                  <td>Modern Trade</td><td class="num">27.0%</td><td class="num">+18.0%</td><td class="num">Rp132.8 Jt</td><td class="num">Rp347.9 Jt</td><td class="num"><strong>0.38x</strong></td><td><span class="badge rose">DESTROYING</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Gross-to-Net Waterfall -->
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Commercial P&amp;L Gross-to-Net Waterfall (FY 2025)</div>
+              <div class="panel-sub">Dari GSV Katalog Rp63.55 M → NSV Rp57.89 M → Gross Profit Rp29.38 M</div>
+            </div>
+            <span class="badge">GM 50.8%</span>
+          </div>
+          <svg class="chart-svg" id="svgPnl" viewBox="0 0 540 245"></svg>
+          <div class="insight-bar rose">
+            <strong>Diagnosis RGM:</strong> Total Trade Spend (TTS) nasional Rp5.66 M (8.9% GSV), tetapi saat jendela promo Modern Trade melonjak ke <strong>27.0% GSV</strong> — menggerus Rp215.1 Jt profit bersih.
+          </div>
+        </section>
+      </div>
+
+      <!-- INTERACTIVE POWER BI WHAT-IF SIMULATOR -->
+      <section class="panel" style="margin-top:14px;">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Power BI What-If Parameter Simulator (Live RGM Impact Calculator)</div>
+            <div class="panel-sub">Geser kedua slider untuk mensimulasikan dampak keputusan direksi dalam 90 hari ke depan:</div>
+          </div>
+          <span class="badge" id="simTotalBadge">Total Uplift: +Rp4.78 M / Thn</span>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-box">
+            <div class="sim-head">
+              <span class="sim-lbl">1. Modern Trade Promo TTS Cap (%)</span>
+              <span class="sim-val" id="valTtsCap">18.0%</span>
+            </div>
+            <input type="range" class="pbi-range" id="rngTtsCap" min="14" max="27" step="0.5" value="18" />
+            <div class="sim-out">
+              <span>Proyeksi MT Promo ROI: <strong id="outMtRoi">1.15x</strong></span>
+              <span>Hemat Trade Spend: <strong id="outMtSave">+Rp216.0 Jt</strong></span>
+            </div>
+          </div>
+
+          <div class="sim-box">
+            <div class="sim-head">
+              <span class="sim-lbl">2. Target WD Sumatera &amp; Sulawesi (%)</span>
+              <span class="sim-val" id="valWdTarget">70%</span>
+            </div>
+            <input type="range" class="pbi-range" id="rngWdTarget" min="52" max="78" step="1" value="70" />
+            <div class="sim-out">
+              <span>Tambahan NSV / Tahun: <strong id="outWdNsv">+Rp4.56 M</strong></span>
+              <span>Est. Gross Profit (+50%): <strong id="outWdGp">+Rp2.28 M</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- BOTTOM POWER BI PAGE TABS -->
+  <footer class="pbi-footer">
+    <div class="pbi-foot-tabs" role="tablist">
+      <button class="pbi-ftab active" data-page="p1">Exec Commercial</button>
+      <button class="pbi-ftab" data-page="p2">RTM &amp; Stock Health</button>
+      <button class="pbi-ftab" data-page="p3">RGM &amp; Promo ROI</button>
+    </div>
+    <div class="pbi-foot-meta">Power BI Interactive Preview · Portfolio #1 FMCG MNC (@pandupramana)</div>
+  </footer>
+</div>
+
+<script>
+const DATA = {
+  channels: [
+    { channel: "E-Commerce",    sub: "Official Store (Shopee/TikTok)", nsv: 17.37, gsv: 19.00, tts: 8.6,  gm: 53.8, share: 30.0, ctn: 47803, vol: 331.0, color: "#0D9488" },
+    { channel: "Modern Trade",  sub: "Minimarket (Alfamart/IDM)",      nsv: 15.56, gsv: 17.57, tts: 11.5, gm: 51.5, share: 26.9, ctn: 50328, vol: 361.3, color: "#0F766E" },
+    { channel: "General Trade", sub: "Grosir (Wholesaler)",            nsv: 14.89, gsv: 15.72, tts: 5.3,  gm: 47.2, share: 25.7, ctn: 73560, vol: 484.1, color: "#10B981" },
+    { channel: "Modern Trade",  sub: "Supermarket",                    nsv: 8.35,  gsv: 9.44,  tts: 11.5, gm: 51.3, share: 14.4, ctn: 27522, vol: 199.2, color: "#14B8A6" },
+    { channel: "General Trade", sub: "Warung (Traditional Retail)",    nsv: 1.72,  gsv: 1.82,  tts: 5.3,  gm: 44.2, share: 3.0,  ctn: 10230, vol: 59.8,  color: "#6EE7B7" }
+  ],
+  stock: [
+    { region: "East Java",    zone: "Java",  ps: 1.39, doh: 44.6, slob: 15.8, risk: 91.6, status: "STUFFING" },
+    { region: "West Java",    zone: "Java",  ps: 1.38, doh: 41.2, slob: 13.8, risk: 81.5, status: "STUFFING" },
+    { region: "Sulawesi",     zone: "Outer", ps: 0.98, doh: 28.5, slob: 3.7,  risk: 6.7,  status: "HEALTHY" },
+    { region: "Sumatera",     zone: "Outer", ps: 1.05, doh: 27.9, slob: 2.5,  risk: 7.5,  status: "HEALTHY" },
+    { region: "Jabodetabek",  zone: "Java",  ps: 0.95, doh: 19.9, slob: 2.4,  risk: 7.3,  status: "HEALTHY" },
+    { region: "Central Java", zone: "Java",  ps: 1.00, doh: 18.4, slob: 2.6,  risk: 6.1,  status: "HEALTHY" },
+    { region: "Kalimantan",   zone: "Outer", ps: 0.74, doh: 6.8,  slob: 1.8,  risk: 1.0,  status: "OOS" }
+  ],
+  audit: [
+    { reg: "Sumatera",     ch: "MT", zone: "Outer", nd: 32.8, wd: 49.8, sih: 34.4, pi: 110.6, up: 0.15, act: "EXPAND" },
+    { reg: "Sulawesi",     ch: "MT", zone: "Outer", nd: 33.5, wd: 51.9, sih: 32.9, pi: 110.2, up: 0.09, act: "EXPAND" },
+    { reg: "Sumatera",     ch: "GT", zone: "Outer", nd: 34.3, wd: 53.7, sih: 32.6, pi: 109.4, up: 0.08, act: "EXPAND" },
+    { reg: "Sulawesi",     ch: "GT", zone: "Outer", nd: 33.0, wd: 51.7, sih: 31.9, pi: 110.5, up: 0.06, act: "EXPAND" },
+    { reg: "Central Java", ch: "MT", zone: "Java",  nd: 77.8, wd: 86.4, sih: 25.6, pi: 109.4, up: 0.0,  act: "MAINTAIN" },
+    { reg: "West Java",    ch: "MT", zone: "Java",  nd: 74.9, wd: 85.1, sih: 25.4, pi: 111.0, up: 0.0,  act: "MAINTAIN" },
+    { reg: "Jabodetabek",  ch: "GT", zone: "Java",  nd: 50.6, wd: 70.7, sih: 25.1, pi: 110.9, up: 0.0,  act: "MAINTAIN" },
+    { reg: "Kalimantan",   ch: "MT", zone: "Outer", nd: 75.7, wd: 83.2, sih: 25.1, pi: 110.0, up: 0.0,  act: "MAINTAIN" },
+    { reg: "Kalimantan",   ch: "GT", zone: "Outer", nd: 50.1, wd: 68.3, sih: 25.0, pi: 111.7, up: 0.01, act: "MAINTAIN" },
+    { reg: "East Java",    ch: "MT", zone: "Java",  nd: 74.6, wd: 82.8, sih: 24.9, pi: 109.9, up: 0.0,  act: "MAINTAIN" },
+    { reg: "Jabodetabek",  ch: "MT", zone: "Java",  nd: 75.3, wd: 85.4, sih: 24.6, pi: 109.9, up: 0.0,  act: "MAINTAIN" },
+    { reg: "West Java",    ch: "GT", zone: "Java",  nd: 52.1, wd: 71.5, sih: 23.3, pi: 110.4, up: 0.0,  act: "MAINTAIN" },
+    { reg: "East Java",    ch: "GT", zone: "Java",  nd: 50.2, wd: 71.3, sih: 20.8, pi: 119.3, up: 0.0,  act: "DEFEND" },
+    { reg: "Central Java", ch: "GT", zone: "Java",  nd: 49.1, wd: 71.6, sih: 19.6, pi: 118.8, up: 0.0,  act: "DEFEND" }
+  ],
+  salesForce: [
+    { ch: "E-Commerce",    sub: "Official Store (Shopee/TikTok)", ao: 7,  ec: 310,  freq: 44.3, lpb: 3.15, drop: 14.74, nsv: 4.57 },
+    { ch: "General Trade", sub: "Grosir",                         ao: 21, ec: 454,  freq: 21.6, lpb: 2.90, drop: 8.11,  nsv: 3.68 },
+    { ch: "Modern Trade",  sub: "Supermarket",                    ao: 14, ec: 240,  freq: 17.1, lpb: 3.04, drop: 7.85,  nsv: 1.88 },
+    { ch: "Modern Trade",  sub: "Minimarket (Alfamart/Indomaret)",ao: 42, ec: 913,  freq: 21.7, lpb: 3.00, drop: 4.05,  nsv: 3.70 },
+    { ch: "General Trade", sub: "Warung",                         ao: 84, ec: 1117, freq: 13.3, lpb: 1.67, drop: 0.38,  nsv: 0.43 }
+  ],
+  ramadanHijri: [
+    { w: "R-2",    v24: 1.29, v25: 1.32, yoy: 2.3 },
+    { w: "R-1",    v24: 1.09, v25: 1.49, yoy: 36.1 },
+    { w: "RAM W1", v24: 1.12, v25: 1.41, yoy: 25.4 },
+    { w: "RAM W2", v24: 1.20, v25: 1.33, yoy: 10.9 },
+    { w: "RAM W3", v24: 1.55, v25: 1.58, yoy: 1.8 },
+    { w: "RAM W4", v24: 1.37, v25: 1.61, yoy: 17.7 },
+    { w: "LEB",    v24: 0.49, v25: 0.65, yoy: 32.8 },
+    { w: "L+1",    v24: 0.69, v25: 0.62, yoy: -9.7 },
+    { w: "L+2",    v24: 0.90, v25: 0.79, yoy: -12.4 }
+  ],
+  ramadanGreg: [
+    { lbl: "Maret (Masehi)",          v24: 5.38,  v25: 6.38,  yoy: 18.7 },
+    { lbl: "April (Masehi)",          v24: 3.92,  v25: 3.42,  yoy: -12.9 },
+    { lbl: "YTD Jan–Apr (Normalized)",v24: 17.52, v25: 19.85, yoy: 13.3 }
+  ]
+};
+
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, txt = null) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (txt !== null) n.textContent = txt;
+  return n;
+}
+
+/* ==================== PAGE SWITCHING ==================== */
+function switchPage(pid) {
+  document.querySelectorAll(".pbi-page").forEach(p => p.classList.toggle("active", p.id === "page-" + pid));
+  document.querySelectorAll(".pbi-tab, .pbi-ftab").forEach(b => b.classList.toggle("active", b.dataset.page === pid));
+}
+document.querySelectorAll(".pbi-tab, .pbi-ftab").forEach(btn => {
+  btn.addEventListener("click", () => switchPage(btn.dataset.page));
+});
+
+/* ==================== PAGE 1: PVM WATERFALL ==================== */
+function renderPvm() {
+  const svg = document.getElementById("svgPvm");
+  svg.innerHTML = "";
+  const items = [
+    { lbl: "NSV 2024", b: 0, h: 49.87, val: "Rp49.87 M", sub: "Base", c: "#476059" },
+    { lbl: "Volume",   b: 49.87, h: 4.18, val: "+Rp4.18 M", sub: "52%", c: "#10B981" },
+    { lbl: "Mix",      b: 54.05, h: 1.43, val: "+Rp1.43 M", sub: "18%", c: "#14B8A6" },
+    { lbl: "Price",    b: 55.48, h: 2.41, val: "+Rp2.41 M", sub: "30%", c: "#0D9488" },
+    { lbl: "NSV 2025", b: 0, h: 57.89, val: "Rp57.89 M", sub: "+16.1%", c: "#0B1F1A" }
+  ];
+  const maxY = 66, top = 26, bot = 222, plotH = bot - top;
+  const mapY = v => bot - (v / maxY) * plotH;
+
+  for (let v = 0; v <= 60; v += 20) {
+    const y = mapY(v);
+    svg.appendChild(el("line", { x1: 42, y1: y, x2: 582, y2: y, stroke: "#E2EFEA", "stroke-dasharray": v ? "3 3" : "" }));
+    svg.appendChild(el("text", { x: 36, y: y + 4, "text-anchor": "end", fill: "#476059", "font-size": 11, "font-weight": 700 }, `${v}M`));
+  }
+
+  const slot = 104, barW = 62, startX = 64;
+  items.forEach((it, i) => {
+    const x = startX + i * slot;
+    const yTop = mapY(it.b + it.h);
+    const yBot = mapY(it.b);
+    const h = Math.max(4, yBot - yTop);
+    svg.appendChild(el("rect", { x, y: yTop, width: barW, height: h, rx: 6, fill: it.c }));
+    if (i < items.length - 1) {
+      const cy = mapY(it.b + it.h);
+      svg.appendChild(el("line", { x1: x + barW, y1: cy, x2: x + slot, y2: cy, stroke: "#94B5A9", "stroke-dasharray": "3 3", "stroke-width": 1.2 }));
+    }
+    svg.appendChild(el("text", { x: x + barW / 2, y: yTop - 16, "text-anchor": "middle", fill: i === 0 || i === 4 ? "#0B1F1A" : "#0F766E", "font-size": 12, "font-weight": 800 }, it.val));
+    svg.appendChild(el("text", { x: x + barW / 2, y: yTop - 4, "text-anchor": "middle", fill: "#476059", "font-size": 10.5, "font-weight": 700 }, it.sub));
+    svg.appendChild(el("text", { x: x + barW / 2, y: bot + 18, "text-anchor": "middle", fill: "#1E352F", "font-size": 12, "font-weight": 700 }, it.lbl));
+  });
+}
+
+/* ==================== PAGE 1: CHANNEL SLICER & MIX ==================== */
+function renderPage1Channel(selected) {
+  const list = document.getElementById("chMixList");
+  list.innerHTML = "";
+  const filtered = selected === "ALL" ? DATA.channels : DATA.channels.filter(c => c.channel === selected);
+  const totNsv = filtered.reduce((a, b) => a + b.nsv, 0);
+  const totGsv = filtered.reduce((a, b) => a + b.gsv, 0);
+  const totCtn = filtered.reduce((a, b) => a + b.ctn, 0);
+  const totVol = filtered.reduce((a, b) => a + b.vol, 0);
+  const wGm = filtered.reduce((a, b) => a + b.gm * b.nsv, 0) / totNsv;
+  const ttsPct = ((totGsv - totNsv) / totGsv) * 100;
+
+  document.getElementById("kpiNsv").textContent = `Rp${totNsv.toFixed(2)} M`;
+  document.getElementById("kpiNsvSub").innerHTML = selected === "ALL" ? `<b>+16.1% YoY</b> vs Rp49.87 M` : `Share <b>${(totNsv / 57.89 * 100).toFixed(1)}%</b> dari Nasional`;
+  document.getElementById("kpiGm").textContent = `${wGm.toFixed(1)}%`;
+  document.getElementById("kpiTts").textContent = `${ttsPct.toFixed(1)}%`;
+  document.getElementById("kpiTtsSub").innerHTML = `Realization <b>${(100 - ttsPct).toFixed(1)}%</b>`;
+  document.getElementById("kpiVol").textContent = `${Math.round(totVol).toLocaleString()} T/KL`;
+  document.getElementById("kpiVolSub").innerHTML = `<b>${totCtn.toLocaleString()}</b> Cartons Clean`;
+
+  DATA.channels.forEach(c => {
+    const isMatch = selected === "ALL" || c.channel === selected;
+    const row = document.createElement("div");
+    row.className = "ch-row" + (selected !== "ALL" && isMatch ? " hl" : "");
+    row.style.opacity = isMatch ? "1" : "0.35";
+    row.innerHTML = `
+      <div class="ch-top">
+        <span>${c.sub}</span>
+        <span>Rp${c.nsv.toFixed(2)} M (${c.share.toFixed(1)}%)</span>
+      </div>
+      <div class="ch-track"><div class="ch-fill" style="width:${(c.share / 32 * 100).toFixed(1)}%;background:${c.color};"></div></div>
+      <div class="ch-meta">${c.channel} · TTS ${c.tts}% · GM ${c.gm}% · ${c.ctn.toLocaleString()} ctn</div>
+    `;
+    list.appendChild(row);
+  });
+}
+
+document.querySelectorAll("#p1ChannelSlicer .slicer-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#p1ChannelSlicer .slicer-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderPage1Channel(btn.dataset.ch);
+  });
+});
+
+/* ==================== PAGE 1: RAMADAN BOOKMARK ==================== */
+function renderRamadan(mode) {
+  const svg = document.getElementById("svgRamadan");
+  svg.innerHTML = "";
+  const ins = document.getElementById("ramadanInsight");
+
+  if (mode === "hijri") {
+    const rows = DATA.ramadanHijri;
+    const left = 72, right = 890, top = 28, bot = 192, maxY = 1.85;
+    const mapX = i => left + (i / (rows.length - 1)) * (right - left);
+    const mapY = v => bot - (v / maxY) * (bot - top);
+
+    [0, 0.5, 1.0, 1.5].forEach(v => {
+      const y = mapY(v);
+      svg.appendChild(el("line", { x1: left, y1: y, x2: right, y2: y, stroke: "#E2EFEA", "stroke-dasharray": v ? "3 3" : "" }));
+      svg.appendChild(el("text", { x: left - 8, y: y + 4, "text-anchor": "end", fill: "#476059", "font-size": 11, "font-weight": 700 }, `Rp${v.toFixed(1)}M`));
+    });
+
+    const pts24 = rows.map((r, i) => `${mapX(i)},${mapY(r.v24)}`).join(" ");
+    const pts25 = rows.map((r, i) => `${mapX(i)},${mapY(r.v25)}`).join(" ");
+    svg.appendChild(el("polyline", { points: pts24, fill: "none", stroke: "#8AA99F", "stroke-width": 2.4, "stroke-dasharray": "6 4" }));
+    svg.appendChild(el("polyline", { points: pts25, fill: "none", stroke: "#0D9488", "stroke-width": 3.2 }));
+
+    rows.forEach((r, i) => {
+      const x = mapX(i), y24 = mapY(r.v24), y25 = mapY(r.v25);
+      svg.appendChild(el("circle", { cx: x, cy: y24, r: 4.5, fill: "#8AA99F", stroke: "#fff", "stroke-width": 1.5 }));
+      svg.appendChild(el("circle", { cx: x, cy: y25, r: 5.5, fill: "#0D9488", stroke: "#fff", "stroke-width": 1.8 }));
+      svg.appendChild(el("text", { x, y: bot + 20, "text-anchor": "middle", fill: "#1E352F", "font-size": 11.5, "font-weight": 700 }, r.w));
+      const tagColor = r.yoy >= 0 ? "#0F766E" : "#D92D46";
+      const dy = r.yoy >= 0 ? -12 : 16;
+      svg.appendChild(el("text", { x, y: y25 + dy, "text-anchor": "middle", fill: tagColor, "font-size": 11, "font-weight": 800 }, `${r.yoy > 0 ? "+" : ""}${r.yoy}%`));
+    });
+
+    // Legend
+    svg.appendChild(el("line", { x1: 610, y1: 14, x2: 634, y2: 14, stroke: "#8AA99F", "stroke-width": 2.4, "stroke-dasharray": "5 3" }));
+    svg.appendChild(el("text", { x: 640, y: 18, fill: "#476059", "font-size": 11.5, "font-weight": 700 }, "2024 (Lebaran 10 Apr)"));
+    svg.appendChild(el("line", { x1: 775, y1: 14, x2: 799, y2: 14, stroke: "#0D9488", "stroke-width": 3.2 }));
+    svg.appendChild(el("text", { x: 805, y: 18, fill: "#0B1F1A", "font-size": 11.5, "font-weight": 800 }, "2025 (31 Mar)"));
+
+    ins.className = "insight-bar";
+    ins.innerHTML = `<strong>Solusi MNC (Hijriah-Aligned):</strong> Begitu disejajarkan per minggu Hijriah, puncak Ramadan 2025 tumbuh kuat (R-1 <strong>+36.1%</strong>, W1 <strong>+25.4%</strong>, W4 <strong>+17.7%</strong>, Lebaran <strong>+32.8%</strong>), mengonfirmasi tren sehat YTD Jan–Apr <strong>+13.3%</strong>.`;
+  } else {
+    const rows = DATA.ramadanGreg;
+    const left = 64, right = 870, top = 28, bot = 186, zeroY = 132;
+    const mapY = v => zeroY - v * 3.8;
+
+    [-15, 0, 10, 20].forEach(v => {
+      const y = mapY(v);
+      svg.appendChild(el("line", { x1: left, y1: y, x2: right, y2: y, stroke: v === 0 ? "#0B1F1A" : "#E2EFEA", "stroke-width": v === 0 ? 1.5 : 1 }));
+      svg.appendChild(el("text", { x: left - 8, y: y + 4, "text-anchor": "end", fill: "#476059", "font-size": 11, "font-weight": 700 }, `${v}%`));
+    });
+
+    rows.forEach((r, i) => {
+      const cx = 195 + i * 265;
+      const bw = 110;
+      const yVal = mapY(r.yoy);
+      const y = Math.min(yVal, zeroY);
+      const h = Math.abs(yVal - zeroY);
+      const col = i === 2 ? "#0B1F1A" : (r.yoy >= 0 ? "#10B981" : "#D92D46");
+      svg.appendChild(el("rect", { x: cx - bw / 2, y, width: bw, height: h, rx: 6, fill: col }));
+      svg.appendChild(el("text", { x: cx, y: r.yoy >= 0 ? y - 8 : y + h + 16, "text-anchor": "middle", fill: col, "font-size": 14, "font-weight": 900 }, `${r.yoy > 0 ? "+" : ""}${r.yoy}% YoY`));
+      svg.appendChild(el("text", { x: cx, y: bot + 22, "text-anchor": "middle", fill: "#1E352F", "font-size": 12.5, "font-weight": 800 }, r.lbl));
+      svg.appendChild(el("text", { x: cx, y: bot + 37, "text-anchor": "middle", fill: "#476059", "font-size": 11, "font-weight": 600 }, `Rp${r.v24}M → Rp${r.v25}M`));
+    });
+
+    ins.className = "insight-bar rose";
+    ins.innerHTML = `<strong>Jebakan Kalender Masehi:</strong> April terlihat anjlok <strong>-12.9% YoY</strong> sementara Maret melonjak <strong>+18.7%</strong>. Ini 100% distorsi pergeseran Lebaran (~10 hari lebih awal). Jangan pernah panik sebelum cek View B (Hijriah-Aligned) &amp; YTD Jan–Apr (<strong>+13.3%</strong>)!`;
+  }
+}
+
+document.querySelectorAll("#ramadanToggle .bm-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#ramadanToggle .bm-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderRamadan(btn.dataset.mode);
+  });
+});
+
+/* ==================== PAGE 2: DOH + SCATTER + SF TABLE ==================== */
+let p2Zone = "ALL", p2Status = "ALL";
+
+function renderPage2() {
+  // 1. DOH Bar Chart
+  const svg = document.getElementById("svgDoh");
+  svg.innerHTML = "";
+  const rows = DATA.stock.filter(r =>
+    (p2Zone === "ALL" || r.zone === p2Zone) &&
+    (p2Status === "ALL" || r.status === p2Status)
+  );
+  const left = 104, right = 528, maxX = 78, top = 16, rowH = 34;
+  const mapX = v => left + (v / maxX) * (right - left);
+
+  // Reference bands
+  svg.appendChild(el("rect", { x: mapX(14), y: top - 4, width: mapX(21) - mapX(14), height: 242, fill: "#D2F0E6", opacity: 0.5 }));
+  svg.appendChild(el("line", { x1: mapX(30), y1: top - 4, x2: mapX(30), y2: top + 238, stroke: "#D92D46", "stroke-dasharray": "4 3", "stroke-width": 1.3 }));
+  svg.appendChild(el("line", { x1: mapX(12), y1: top - 4, x2: mapX(12), y2: top + 238, stroke: "#D97706", "stroke-dasharray": "4 3", "stroke-width": 1.3 }));
+
+  [0, 12, 20, 30, 40, 50].forEach(v => {
+    svg.appendChild(el("text", { x: mapX(v), y: 274, "text-anchor": "middle", fill: "#476059", "font-size": 10.5, "font-weight": 700 }, `${v}d`));
+  });
+
+  if (rows.length === 0) {
+    svg.appendChild(el("text", { x: 270, y: 140, "text-anchor": "middle", fill: "#476059", "font-size": 13, "font-weight": 700 }, "Tidak ada region untuk kombinasi filter ini."));
+  } else {
+    rows.forEach((r, i) => {
+      const y = top + i * rowH;
+      const col = r.status === "STUFFING" ? "#D92D46" : (r.status === "OOS" ? "#D97706" : "#0D9488");
+      svg.appendChild(el("text", { x: left - 8, y: y + 17, "text-anchor": "end", fill: "#0B1F1A", "font-size": 12, "font-weight": 700 }, r.region));
+      const bw = Math.max(8, mapX(r.doh) - left);
+      svg.appendChild(el("rect", { x: left, y: y + 3, width: bw, height: 22, rx: 5, fill: col }));
+      svg.appendChild(el("text", { x: left + bw + 7, y: y + 18, fill: col, "font-size": 11.5, "font-weight": 800 }, `${r.doh}d · P/S ${r.ps} · SLOB ${r.slob}%`));
+    });
+  }
+
+  // 2. WD vs SIH Scatter
+  const sc = document.getElementById("svgScatter");
+  sc.innerHTML = "";
+  const sl = 48, sr = 520, st = 18, sb = 248;
+  const mx = v => sl + ((v - 42) / (94 - 42)) * (sr - sl);
+  const my = v => sb - ((v - 18) / (37 - 18)) * (sb - st);
+
+  // Gold expansion quadrant
+  sc.appendChild(el("rect", { x: sl, y: st, width: mx(62) - sl, height: my(28) - st, fill: "#E3F4EE", opacity: 0.85 }));
+  sc.appendChild(el("text", { x: sl + 8, y: st + 13, fill: "#0F766E", "font-size": 10, "font-weight": 800 }, "ZONA EKSPANSI EMAS (SIH >30%)"));
+  sc.appendChild(el("line", { x1: mx(62), y1: st, x2: mx(62), y2: sb, stroke: "#94B5A9", "stroke-dasharray": "4 3" }));
+  sc.appendChild(el("line", { x1: sl, y1: my(28), x2: sr, y2: my(28), stroke: "#94B5A9", "stroke-dasharray": "4 3" }));
+
+  [45, 55, 65, 75, 85, 92].forEach(v => {
+    sc.appendChild(el("text", { x: mx(v), y: sb + 16, "text-anchor": "middle", fill: "#476059", "font-size": 10.5, "font-weight": 700 }, `${v}%`));
+  });
+  [20, 25, 30, 35].forEach(v => {
+    sc.appendChild(el("text", { x: sl - 7, y: my(v) + 4, "text-anchor": "end", fill: "#476059", "font-size": 10.5, "font-weight": 700 }, `${v}%`));
+  });
+  sc.appendChild(el("text", { x: (sl + sr) / 2, y: sb + 32, "text-anchor": "middle", fill: "#0B1F1A", "font-size": 11, "font-weight": 800 }, "Weighted Distribution — WD (%)"));
+
+  const tip = document.getElementById("scatterTip");
+  DATA.audit.forEach(d => {
+    const dim = p2Zone !== "ALL" && d.zone !== p2Zone;
+    const cx = mx(d.wd), cy = my(d.sih);
+    const col = d.act === "EXPAND" ? "#0D9488" : (d.act === "DEFEND" ? "#D92D46" : "#64748B");
+    const c = el("circle", {
+      cx, cy, r: d.act === "EXPAND" ? 8.5 : (d.act === "DEFEND" ? 7.5 : 6),
+      fill: col, stroke: "#FFFFFF", "stroke-width": 1.8, opacity: dim ? 0.2 : 0.95, style: "cursor:pointer;"
+    });
+    c.addEventListener("mouseenter", () => {
+      tip.innerHTML = `<strong>${d.reg} (${d.ch})</strong><br/>ND ${d.nd}% · WD ${d.wd}% · SIH ${d.sih}%<br/>Price Index: ${d.pi} · Upside: +Rp${d.up.toFixed(2)}M/bln`;
+      tip.style.opacity = "1";
+      tip.style.left = Math.min(340, Math.max(8, (cx / 540) * sc.clientWidth - 40)) + "px";
+      tip.style.top = Math.max(6, (cy / 285) * sc.clientHeight - 54) + "px";
+    });
+    c.addEventListener("mouseleave", () => { tip.style.opacity = "0"; });
+    sc.appendChild(c);
+
+    if (d.act === "EXPAND" || d.act === "DEFEND") {
+      const lblOffsets = {
+        "Sumatera-MT": [12, 4, "start"],
+        "Sulawesi-MT": [12, -3, "start"],
+        "Sumatera-GT": [12, 9, "start"],
+        "Sulawesi-GT": [12, 16, "start"],
+        "East Java-GT": [-11, 2, "end"],
+        "Central Java-GT": [-11, 6, "end"]
+      };
+      const [dx, dy, anchor] = lblOffsets[`${d.reg}-${d.ch}`] || [10, 0, "start"];
+      sc.appendChild(el("text", { x: cx + dx, y: cy + dy, "text-anchor": anchor, fill: "#0B1F1A", "font-size": 10.5, "font-weight": 800, opacity: dim ? 0.2 : 1 }, `${d.reg} ${d.ch}`));
+    }
+  });
+}
+
+document.querySelectorAll("#p2ZoneSlicer .slicer-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#p2ZoneSlicer .slicer-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    p2Zone = btn.dataset.zone;
+    renderPage2();
+  });
+});
+document.querySelectorAll("#p2StatusSlicer .slicer-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#p2StatusSlicer .slicer-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    p2Status = btn.dataset.st;
+    renderPage2();
+  });
+});
+
+function renderSalesForceTable() {
+  const tb = document.getElementById("sfTableBody");
+  tb.innerHTML = DATA.salesForce.map(r => `
+    <tr>
+      <td>${r.ch}</td>
+      <td><strong>${r.sub}</strong></td>
+      <td class="num">${r.ao}</td>
+      <td class="num">${r.ec.toLocaleString()}</td>
+      <td class="num">${r.freq.toFixed(1)}x</td>
+      <td class="num">${r.lpb.toFixed(2)}</td>
+      <td class="num">Rp${r.drop.toFixed(2)} Jt</td>
+      <td class="num"><strong>Rp${r.nsv.toFixed(2)} M</strong></td>
+    </tr>
+  `).join("");
+}
+
+/* ==================== PAGE 3: PROMO ROI + P&L + WHAT-IF ==================== */
+function renderPage3Charts() {
+  // Promo ROI Bar Chart
+  const svg = document.getElementById("svgPromo");
+  svg.innerHTML = "";
+  const channels = [
+    { ch: "General Trade", lift: 46.5, roi: 1.72, col: "#10B981" },
+    { ch: "E-Commerce",    lift: 86.5, roi: 1.55, col: "#0D9488" },
+    { ch: "Modern Trade",  lift: 18.0, roi: 0.38, col: "#D92D46" }
+  ];
+  const top = 26, bot = 204, maxRoi = 2.0;
+  const mapY = v => bot - (v / maxRoi) * (bot - top);
+
+  // Break-even ROI = 1.0x line
+  const y1 = mapY(1.0);
+  svg.appendChild(el("line", { x1: 48, y1: y1, x2: 520, y2: y1, stroke: "#D92D46", "stroke-dasharray": "5 4", "stroke-width": 1.6 }));
+  svg.appendChild(el("text", { x: 518, y: y1 - 5, "text-anchor": "end", fill: "#D92D46", "font-size": 10.5, "font-weight": 800 }, "Break-Even ROI = 1.0x"));
+
+  [0, 0.5, 1.0, 1.5, 2.0].forEach(v => {
+    svg.appendChild(el("text", { x: 40, y: mapY(v) + 4, "text-anchor": "end", fill: "#476059", "font-size": 10.5, "font-weight": 700 }, `${v.toFixed(1)}x`));
+  });
+
+  channels.forEach((c, i) => {
+    const cx = 132 + i * 156, bw = 82;
+    const y = mapY(c.roi), h = bot - y;
+    svg.appendChild(el("rect", { x: cx - bw / 2, y, width: bw, height: h, rx: 7, fill: c.col }));
+    svg.appendChild(el("text", { x: cx, y: y - 8, "text-anchor": "middle", fill: c.col, "font-size": 14, "font-weight": 900 }, `${c.roi.toFixed(2)}x`));
+    svg.appendChild(el("text", { x: cx, y: bot + 18, "text-anchor": "middle", fill: "#0B1F1A", "font-size": 12, "font-weight": 800 }, c.ch));
+    svg.appendChild(el("text", { x: cx, y: bot + 33, "text-anchor": "middle", fill: "#476059", "font-size": 10.5, "font-weight": 600 }, `Lift +${c.lift}%`));
+  });
+
+  // P&L Gross-to-Net Waterfall
+  const p = document.getElementById("svgPnl");
+  p.innerHTML = "";
+  const wf = [
+    { lbl: "GSV",   b: 0,     h: 63.55, val: "Rp63.55 M", c: "#476059" },
+    { lbl: "(-) TTS", b: 57.89, h: 5.66,  val: "-Rp5.66 M", c: "#D92D46" },
+    { lbl: "NSV",   b: 0,     h: 57.89, val: "Rp57.89 M", c: "#0D9488" },
+    { lbl: "(-) COGS",b: 29.38, h: 28.51, val: "-Rp28.51 M",c: "#64748B" },
+    { lbl: "Gross Profit", b: 0, h: 29.38, val: "Rp29.38 M", c: "#0B1F1A" }
+  ];
+  const pBot = 204, pTop = 26, pMax = 72;
+  const py = v => pBot - (v / pMax) * (pBot - pTop);
+  wf.forEach((it, i) => {
+    const x = 42 + i * 98, bw = 64;
+    const yt = py(it.b + it.h), yb = py(it.b);
+    p.appendChild(el("rect", { x, y: yt, width: bw, height: Math.max(4, yb - yt), rx: 6, fill: it.c }));
+    p.appendChild(el("text", { x: x + bw / 2, y: yt - 7, "text-anchor": "middle", fill: it.c, "font-size": 11, "font-weight": 800 }, it.val));
+    p.appendChild(el("text", { x: x + bw / 2, y: pBot + 18, "text-anchor": "middle", fill: "#1E352F", "font-size": 11, "font-weight": 700 }, it.lbl));
+  });
+}
+
+function updateWhatIf() {
+  const ttsCap = parseFloat(document.getElementById("rngTtsCap").value);
+  const wdTarget = parseFloat(document.getElementById("rngWdTarget").value);
+  document.getElementById("valTtsCap").textContent = `${ttsCap.toFixed(1)}%`;
+  document.getElementById("valWdTarget").textContent = `${wdTarget.toFixed(0)}%`;
+
+  // MT Promo spend scales linearly with incremental TTS over baseline (11.5%)
+  const baseMtTts = 11.5;
+  const curIncTts = 27.0 - baseMtTts;
+  const newIncTts = Math.max(2.0, ttsCap - baseMtTts);
+  const newSpend = 347.9 * (newIncTts / curIncTts);
+  // Assuming bundle maintains ~92% of incremental GP while cutting deep single-SKU waste
+  const newGp = 132.8 * (ttsCap >= 18 ? 0.96 : 0.88);
+  const newRoi = newGp / newSpend;
+  const savedSpend = Math.max(0, 347.9 - newSpend);
+
+  const roiEl = document.getElementById("outMtRoi");
+  roiEl.textContent = `${newRoi.toFixed(2)}x`;
+  roiEl.className = newRoi >= 1.0 ? "" : "bad";
+  document.getElementById("outMtSave").textContent = `+Rp${savedSpend.toFixed(1)} Jt`;
+
+  // Sumatera + Sulawesi WD expansion upside (baseline avg WD ~51.8%, at 70% = +Rp4.56 M/thn)
+  const wdGain = Math.max(0, wdTarget - 51.8);
+  const nsvUpside = (wdGain / (70 - 51.8)) * 4.56;
+  const gpUpside = nsvUpside * 0.50;
+  document.getElementById("outWdNsv").textContent = `+Rp${nsvUpside.toFixed(2)} M`;
+  document.getElementById("outWdGp").textContent = `+Rp${gpUpside.toFixed(2)} M`;
+
+  const totalImpact = nsvUpside + (savedSpend / 1000);
+  document.getElementById("simTotalBadge").textContent = `Total Uplift: +Rp${totalImpact.toFixed(2)} M / Thn`;
+}
+
+document.getElementById("rngTtsCap").addEventListener("input", updateWhatIf);
+document.getElementById("rngWdTarget").addEventListener("input", updateWhatIf);
+
+/* Init all visuals */
+renderPvm();
+renderPage1Channel("ALL");
+renderRamadan("hijri");
+renderPage2();
+renderSalesForceTable();
+renderPage3Charts();
+updateWhatIf();
+</script>
+</body>
+</html>

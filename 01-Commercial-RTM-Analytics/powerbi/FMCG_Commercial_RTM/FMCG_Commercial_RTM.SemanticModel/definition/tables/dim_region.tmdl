@@ -1,0 +1,42 @@
+table dim_region
+	lineageTag: 9a1ab2c2-0e8e-5fc9-a55a-60582fd2bc22
+
+	column region
+		dataType: string
+		isKey
+		lineageTag: 3975558d-5d80-5acc-aef0-5673ed229642
+		summarizeBy: none
+		sourceColumn: region
+
+	column geo_zone
+		dataType: string
+		lineageTag: d21708a0-3062-5336-9c1d-316ab68153c6
+		summarizeBy: none
+		sourceColumn: geo_zone
+
+	column target_doh_days
+		dataType: int64
+		formatString: 0
+		lineageTag: efe3acbd-eadb-5cc5-9e19-057967c14e45
+		summarizeBy: none
+		sourceColumn: target_doh_days
+
+	partition dim_region = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [region = text, geo_zone = text, target_doh_days = Int64.Type],
+				        {
+				            {"Jabodetabek", "Java (Ideal 14-21d)", 19},
+				            {"West Java", "Java (Ideal 14-21d)", 19},
+				            {"Central Java", "Java (Ideal 14-21d)", 19},
+				            {"East Java", "Java (Ideal 14-21d)", 19},
+				            {"Sumatera", "Outer Java (Ideal 25-35d)", 28},
+				            {"Kalimantan", "Outer Java (Ideal 25-35d)", 28},
+				            {"Sulawesi", "Outer Java (Ideal 25-35d)", 28}
+				        }
+				    )
+				in
+				    Source
+

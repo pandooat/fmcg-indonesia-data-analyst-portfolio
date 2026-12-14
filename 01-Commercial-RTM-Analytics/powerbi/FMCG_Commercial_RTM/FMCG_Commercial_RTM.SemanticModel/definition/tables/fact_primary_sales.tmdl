@@ -1,0 +1,68 @@
+table fact_primary_sales
+	lineageTag: 1303b287-a344-5009-ace1-a474f32f03bd
+
+	column sale_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a49be430-98ce-5064-b49e-5cd0c063c67b
+		summarizeBy: none
+		sourceColumn: sale_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column distributor_id
+		dataType: string
+		lineageTag: 3e3765e2-3619-5901-a8e2-470f96c94404
+		summarizeBy: none
+		sourceColumn: distributor_id
+
+	column region
+		dataType: string
+		lineageTag: 521dc38d-707e-53c2-b80a-f9662a6efc7e
+		summarizeBy: none
+		sourceColumn: region
+
+	column sku_id
+		dataType: string
+		lineageTag: 396e25eb-15e6-51e6-a0e2-adf89d2198ac
+		summarizeBy: none
+		sourceColumn: sku_id
+
+	column cartons_sold
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7254905c-3ecd-5e2e-9ab3-a0209cf0aa3f
+		summarizeBy: sum
+		sourceColumn: cartons_sold
+
+	column gsv_idr
+		dataType: double
+		formatString: #,0
+		lineageTag: 86da1203-0d7b-53a0-adab-09e04aa0ee7a
+		summarizeBy: sum
+		sourceColumn: gsv_idr
+
+	column trade_spend_idr
+		dataType: double
+		formatString: #,0
+		lineageTag: ec591b5c-fb27-5068-9641-4b1a5c9140eb
+		summarizeBy: sum
+		sourceColumn: trade_spend_idr
+
+	column nsv_idr
+		dataType: double
+		formatString: #,0
+		lineageTag: f19a2873-db0b-521b-a7b3-de09a9e07d49
+		summarizeBy: sum
+		sourceColumn: nsv_idr
+
+	partition fact_primary_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\fact_primary_sales.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"sale_date", type date}, {"distributor_id", type text}, {"region", type text}, {"sku_id", type text}, {"cartons_sold", Int64.Type}, {"gsv_idr", type number}, {"trade_spend_idr", type number}, {"nsv_idr", type number}})
+				in
+				    ChangedType
+

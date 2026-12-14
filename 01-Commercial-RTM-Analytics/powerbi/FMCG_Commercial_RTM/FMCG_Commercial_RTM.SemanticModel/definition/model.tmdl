@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["dim_calendar","dim_sku","dim_outlet","dim_region","dim_pvm_bridge","dim_pnl_bridge","fact_primary_sales","fact_secondary_sales","fact_distributor_inventory","fact_market_audit","_Measures","DataFolderPath"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_calendar
+ref table dim_sku
+ref table dim_outlet
+ref table dim_region
+ref table dim_pvm_bridge
+ref table dim_pnl_bridge
+ref table fact_primary_sales
+ref table fact_secondary_sales
+ref table fact_distributor_inventory
+ref table fact_market_audit
+ref table _Measures
+
+ref cultureInfo en-US
+

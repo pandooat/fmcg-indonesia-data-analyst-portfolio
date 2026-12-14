@@ -1,0 +1,52 @@
+relationship 7e6b48fd-5ed5-5218-80a0-c7d479766b38
+	fromColumn: fact_secondary_sales.sale_date
+	toColumn: dim_calendar.date
+
+relationship 570c3094-2236-5faf-a2e8-db12d439cd11
+	fromColumn: fact_secondary_sales.sku_id
+	toColumn: dim_sku.sku_id
+
+relationship 35d9071a-7531-541a-9d9b-68802abe4c9e
+	fromColumn: fact_secondary_sales.outlet_id
+	toColumn: dim_outlet.outlet_id
+
+relationship 48cb1bc7-44ce-5260-b92f-15f74f424d91
+	fromColumn: dim_outlet.region
+	toColumn: dim_region.region
+
+relationship 8844625d-fa88-52ee-a9c9-7c8e58b1fada
+	fromColumn: fact_primary_sales.sale_date
+	toColumn: dim_calendar.date
+
+relationship 044f4819-21f0-5674-9ebf-3574d1c43dae
+	fromColumn: fact_primary_sales.sku_id
+	toColumn: dim_sku.sku_id
+
+relationship a2fc2571-ad6f-56e2-8c15-20b293bdf45b
+	fromColumn: fact_primary_sales.region
+	toColumn: dim_region.region
+
+relationship 8f917584-59b1-5397-9dc3-424944d61807
+	fromColumn: fact_distributor_inventory.month_start_date
+	toColumn: dim_calendar.date
+
+relationship 1cbd7217-3081-57a1-b1e5-f6d73a04b4f5
+	fromColumn: fact_distributor_inventory.sku_id
+	toColumn: dim_sku.sku_id
+
+relationship 947a6e46-1c76-5f00-9abb-5b3bda775edc
+	fromColumn: fact_distributor_inventory.region
+	toColumn: dim_region.region
+
+relationship d7f63102-238e-5fcb-99b2-b112241d9d6f
+	fromColumn: fact_market_audit.month_start_date
+	toColumn: dim_calendar.date
+
+relationship 156219ee-c946-5ac7-ae76-fa4ca3c29d10
+	fromColumn: fact_market_audit.sku_id
+	toColumn: dim_sku.sku_id
+
+relationship 9e0a10af-85fd-5f6b-872b-66b6f868806a
+	fromColumn: fact_market_audit.region
+	toColumn: dim_region.region
+

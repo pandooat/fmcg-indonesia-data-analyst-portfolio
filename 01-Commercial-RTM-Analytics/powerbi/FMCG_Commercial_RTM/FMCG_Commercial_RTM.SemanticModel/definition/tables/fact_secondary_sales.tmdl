@@ -1,0 +1,88 @@
+table fact_secondary_sales
+	lineageTag: 833d6046-a6ad-5722-aacf-c6ae117a266c
+
+	column invoice_id
+		dataType: string
+		lineageTag: d6fc9955-8f34-57d7-80e1-bfdc43987ccf
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+	column sale_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 93274102-67e3-55dc-8634-83d09cda86d1
+		summarizeBy: none
+		sourceColumn: sale_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column outlet_id
+		dataType: string
+		lineageTag: 0f87be5c-db68-5070-bc53-38af52eeaac6
+		summarizeBy: none
+		sourceColumn: outlet_id
+
+	column distributor_id
+		dataType: string
+		lineageTag: b6931429-a635-5380-9165-8e32f7ad4b25
+		summarizeBy: none
+		sourceColumn: distributor_id
+
+	column sku_id
+		dataType: string
+		lineageTag: fd5f618a-bac7-524a-b4d5-561236df6f37
+		summarizeBy: none
+		sourceColumn: sku_id
+
+	column qty_cartons
+		dataType: int64
+		formatString: #,0
+		lineageTag: 751046fd-bd24-5f89-8da7-c786098a60f3
+		summarizeBy: sum
+		sourceColumn: qty_cartons
+
+	column gsv_idr
+		dataType: double
+		formatString: #,0
+		lineageTag: 529ce29e-b63d-5115-ab79-83e475f4c4bd
+		summarizeBy: sum
+		sourceColumn: gsv_idr
+
+	column promo_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b9b4df2-23c5-5c38-a4c4-4a8021801e20
+		summarizeBy: none
+		sourceColumn: promo_flag
+
+	column trade_spend_idr
+		dataType: double
+		formatString: #,0
+		lineageTag: 77a82f36-f46b-549e-8780-11587998a9d8
+		summarizeBy: sum
+		sourceColumn: trade_spend_idr
+
+	column nsv_idr
+		dataType: double
+		formatString: #,0
+		lineageTag: 01d950f9-48ea-582c-a795-5d6ac2ad6415
+		summarizeBy: sum
+		sourceColumn: nsv_idr
+
+	column is_returned
+		dataType: int64
+		formatString: 0
+		lineageTag: 752fc213-5bff-5e64-a169-a3153ce63c62
+		summarizeBy: none
+		sourceColumn: is_returned
+
+	partition fact_secondary_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\fact_secondary_sales.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"invoice_id", type text}, {"sale_date", type date}, {"outlet_id", type text}, {"distributor_id", type text}, {"sku_id", type text}, {"qty_cartons", Int64.Type}, {"gsv_idr", type number}, {"promo_flag", Int64.Type}, {"trade_spend_idr", type number}, {"nsv_idr", type number}, {"is_returned", Int64.Type}})
+				in
+				    ChangedType
+

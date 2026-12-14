@@ -1,0 +1,240 @@
+-- =============================================================================
+-- DAX MEASURES LIBRARY — FMCG INDONESIA COMMERCIAL, RTM & RGM DASHBOARD
+-- Compatible with: Microsoft Power BI Desktop (Star Schema Model)
+-- Data Tables: dim_sku, dim_outlet, dim_calendar, fact_primary_sales,
+--              fact_secondary_sales, fact_distributor_inventory, fact_market_audit
+-- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- 1. CORE COMMERCIAL & P&L WATERFALL (NET OF RETURNS)
+-- -----------------------------------------------------------------------------
+Secondary Cartons =
+CALCULATE(
+    SUM(fact_secondary_sales[qty_cartons]),
+    fact_secondary_sales[is_returned] = 0
+)
+
+Secondary Pcs (Base UOM) =
+SUMX(
+    FILTER(fact_secondary_sales, fact_secondary_sales[is_returned] = 0),
+    fact_secondary_sales[qty_cartons] * RELATED(dim_sku[uom_pcs_per_carton])
+)
+
+Secondary GSV (IDR) =
+CALCULATE(
+    SUM(fact_secondary_sales[gsv_idr]),
+    fact_secondary_sales[is_returned] = 0
+)
+
+Total Trade Spend (IDR) =
+CALCULATE(
+    SUM(fact_secondary_sales[trade_spend_idr]),
+    fact_secondary_sales[is_returned] = 0
+)
+
+TTS % of GSV =
+DIVIDE([Total Trade Spend (IDR)], [Secondary GSV (IDR)], 0)
+
+Secondary NSV (IDR) =
+CALCULATE(
+    SUM(fact_secondary_sales[nsv_idr]),
+    fact_secondary_sales[is_returned] = 0
+)
+
+Realization Rate =
+DIVIDE([Secondary NSV (IDR)], [Secondary GSV (IDR)], 0)
+
+Secondary COGS (IDR) =
+SUMX(
+    FILTER(fact_secondary_sales, fact_secondary_sales[is_returned] = 0),
+    fact_secondary_sales[qty_cartons] * RELATED(dim_sku[cogs_per_carton])
+)
+
+Gross Profit (IDR) =
+[Secondary NSV (IDR)] - [Secondary COGS (IDR)]
+
+Gross Margin % =
+DIVIDE([Gross Profit (IDR)], [Secondary NSV (IDR)], 0)
+
+Return Rate % =
+DIVIDE(
+    CALCULATE(COUNTROWS(fact_secondary_sales), fact_secondary_sales[is_returned] = 1),
+    COUNTROWS(fact_secondary_sales),
+    0
+)
+
+-- -----------------------------------------------------------------------------
+-- 2. 3-TIER SALES ALIGNMENT & DISTRIBUTOR STOCK HEALTH (DOH / SLOB)
+-- -----------------------------------------------------------------------------
+Primary Cartons =
+SUM(fact_primary_sales[cartons_sold])
+
+Primary NSV (IDR) =
+SUM(fact_primary_sales[nsv_idr])
+
+P/S Ratio =
+DIVIDE([Primary Cartons], [Secondary Cartons], 0)
+
+Ending Stock Cartons =
+SUM(fact_distributor_inventory[ending_stock_cartons])
+
+SLOB Cartons =
+SUM(fact_distributor_inventory[near_expiry_cartons])
+
+SLOB % =
+DIVIDE([SLOB Cartons], [Ending Stock Cartons], 0)
+
+Distributor DOH (Days) =
+VAR DailyRunRate = DIVIDE([Secondary Cartons], 30, 0)
+RETURN
+    DIVIDE([Ending Stock Cartons], DailyRunRate, 0)
+
+Stock Health Flag =
+VAR PS = [P/S Ratio]
+VAR DOH = [Distributor DOH (Days)]
+RETURN
+    SWITCH(
+        TRUE(),
+        PS > 1.15 && DOH > 30, "HIGH RISK: CHANNEL STUFFING",
+        DOH < 12, "HIGH RISK: OOS",
+        "HEALTHY"
+    )
+
+-- -----------------------------------------------------------------------------
+-- 3. SALES FORCE PRODUCTIVITY (SFA / DMS)
+-- -----------------------------------------------------------------------------
+Active Outlets (AO) =
+CALCULATE(
+    DISTINCTCOUNT(fact_secondary_sales[outlet_id]),
+    fact_secondary_sales[is_returned] = 0
+)
+
+Effective Calls (EC) =
+CALCULATE(
+    DISTINCTCOUNT(fact_secondary_sales[invoice_id]),
+    fact_secondary_sales[is_returned] = 0
+)
+
+Order Frequency (EC/AO) =
+DIVIDE([Effective Calls (EC)], [Active Outlets (AO)], 0)
+
+Lines Per Bill (LPB) =
+VAR ValidLines = CALCULATE(COUNTROWS(fact_secondary_sales), fact_secondary_sales[is_returned] = 0)
+RETURN
+    DIVIDE(ValidLines, [Effective Calls (EC)], 0)
+
+Drop Size (IDR) =
+DIVIDE([Secondary NSV (IDR)], [Effective Calls (EC)], 0)
+
+-- -----------------------------------------------------------------------------
+-- 4. NIELSENIQ RETAIL AUDIT (ND, WD, SIH, PRICE INDEX)
+-- -----------------------------------------------------------------------------
+Value Market Share % =
+DIVIDE(
+    SUM(fact_market_audit[brand_sales_idr]),
+    SUM(fact_market_audit[category_sales_idr]),
+    0
+)
+
+Numeric Distribution (ND %) =
+DIVIDE(
+    SUM(fact_market_audit[stores_handling]),
+    SUM(fact_market_audit[total_universe_stores]),
+    0
+)
+
+Weighted Distribution (WD %) =
+DIVIDE(
+    SUM(fact_market_audit[handling_store_cat_sales_idr]),
+    SUM(fact_market_audit[category_sales_idr]),
+    0
+)
+
+Share in Handlers (SIH %) =
+DIVIDE([Value Market Share %], [Weighted Distribution (WD %)], 0)
+
+Price Index =
+AVERAGEX(
+    fact_market_audit,
+    DIVIDE(
+        fact_market_audit[brand_avg_price_per_unit],
+        fact_market_audit[category_avg_price_per_unit],
+        0
+    ) * 100
+)
+
+-- -----------------------------------------------------------------------------
+-- 5. RGM: PRICE-VOLUME-MIX (PVM) BRIDGE & CLEAN TRADE PROMO ROI
+-- -----------------------------------------------------------------------------
+NSV LY (IDR) =
+CALCULATE([Secondary NSV (IDR)], SAMEPERIODLASTYEAR(dim_calendar[date]))
+
+Qty LY (Cartons) =
+CALCULATE([Secondary Cartons], SAMEPERIODLASTYEAR(dim_calendar[date]))
+
+Delta NSV YoY (IDR) =
+[Secondary NSV (IDR)] - [NSV LY (IDR)]
+
+PVM Volume Effect (IDR) =
+VAR AvgP0 = DIVIDE([NSV LY (IDR)], [Qty LY (Cartons)], 0)
+RETURN
+    ([Secondary Cartons] - [Qty LY (Cartons)]) * AvgP0
+
+PVM Mix Effect (IDR) =
+VAR AvgP0 = DIVIDE([NSV LY (IDR)], [Qty LY (Cartons)], 0)
+RETURN
+    SUMX(
+        VALUES(dim_sku[sku_id]),
+        VAR Q1 = [Secondary Cartons]
+        VAR P0i = DIVIDE([NSV LY (IDR)], [Qty LY (Cartons)], 0)
+        RETURN
+            IF(Q1 > 0 && [Qty LY (Cartons)] > 0, Q1 * (P0i - AvgP0), 0)
+    )
+
+PVM Price Effect (IDR) =
+SUMX(
+    VALUES(dim_sku[sku_id]),
+    VAR Q1 = [Secondary Cartons]
+    VAR P1i = DIVIDE([Secondary NSV (IDR)], Q1, 0)
+    VAR P0i = DIVIDE([NSV LY (IDR)], [Qty LY (Cartons)], 0)
+    RETURN
+        IF(Q1 > 0 && [Qty LY (Cartons)] > 0, Q1 * (P1i - P0i), 0)
+)
+
+-- Clean Non-Ramadan Per-Line Trade Promo ROI
+Promo Incremental GP (IDR) =
+SUMX(
+    CROSSJOIN(VALUES(dim_outlet[channel]), VALUES(dim_sku[sku_id])),
+    VAR PromoLines = CALCULATE(COUNTROWS(fact_secondary_sales), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 1, dim_calendar[hijri_ramadan_week] = "NORMAL")
+    VAR PromoCtn   = CALCULATE(SUM(fact_secondary_sales[qty_cartons]), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 1, dim_calendar[hijri_ramadan_week] = "NORMAL")
+    VAR BaseLines  = CALCULATE(COUNTROWS(fact_secondary_sales), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 0, dim_calendar[hijri_ramadan_week] = "NORMAL")
+    VAR BaseCtn    = CALCULATE(SUM(fact_secondary_sales[qty_cartons]), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 0, dim_calendar[hijri_ramadan_week] = "NORMAL")
+    VAR BaseGP     = CALCULATE([Gross Profit (IDR)], fact_secondary_sales[promo_flag] = 0, dim_calendar[hijri_ramadan_week] = "NORMAL")
+    VAR ExpectedBaseCtn = DIVIDE(BaseCtn, BaseLines, 0) * PromoLines
+    VAR BaseGPUnit = DIVIDE(BaseGP, BaseCtn, 0)
+    RETURN
+        IF(PromoLines > 0 && BaseLines > 0, (PromoCtn - ExpectedBaseCtn) * BaseGPUnit, 0)
+)
+
+Promo Incremental Spend (IDR) =
+SUMX(
+    CROSSJOIN(VALUES(dim_outlet[channel]), VALUES(dim_sku[sku_id])),
+    VAR PromoLines = CALCULATE(COUNTROWS(fact_secondary_sales), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 1, dim_calendar[hijri_ramadan_week] = "NORMAL")
+    VAR PromoTTS   = CALCULATE(SUM(fact_secondary_sales[trade_spend_idr]), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 1, dim_calendar[hijri_ramadan_week] = "NORMAL")
+    VAR BaseLines  = CALCULATE(COUNTROWS(fact_secondary_sales), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 0, dim_calendar[hijri_ramadan_week] = "NORMAL")
+    VAR BaseTTS    = CALCULATE(SUM(fact_secondary_sales[trade_spend_idr]), fact_secondary_sales[is_returned] = 0, fact_secondary_sales[promo_flag] = 0, dim_calendar[hijri_ramadan_week] = "NORMAL")
+    RETURN
+        IF(PromoLines > 0 && BaseLines > 0, PromoTTS - (DIVIDE(BaseTTS, BaseLines, 0) * PromoLines), 0)
+)
+
+Promo ROI =
+DIVIDE([Promo Incremental GP (IDR)], [Promo Incremental Spend (IDR)], 0)
+
+-- -----------------------------------------------------------------------------
+-- 6. MOVING ANNUAL TOTAL (MAT 12M) — MEREDAM DISTORSI RAMADAN HIJRIAH
+-- -----------------------------------------------------------------------------
+NSV MAT 12M (IDR) =
+CALCULATE(
+    [Secondary NSV (IDR)],
+    DATESINPERIOD(dim_calendar[date], MAX(dim_calendar[date]), -12, MONTH)
+)

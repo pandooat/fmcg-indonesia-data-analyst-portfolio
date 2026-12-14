@@ -1,0 +1,57 @@
+table dim_outlet
+	lineageTag: a2a6cefd-48ff-5df9-a9ce-ba4c902fe1ea
+
+	column outlet_id
+		dataType: string
+		isKey
+		lineageTag: c3558416-a452-521f-a162-86f74ed8de8e
+		summarizeBy: none
+		sourceColumn: outlet_id
+
+	column outlet_name
+		dataType: string
+		lineageTag: 80a0cebd-154c-5d27-bef6-6edfd94d0b23
+		summarizeBy: none
+		sourceColumn: outlet_name
+
+	column channel
+		dataType: string
+		lineageTag: 562dcc3c-489e-5e4c-9c70-ea30c430f328
+		summarizeBy: none
+		sourceColumn: channel
+
+	column sub_channel
+		dataType: string
+		lineageTag: be400300-9504-5ff6-a8a0-ad0315939795
+		summarizeBy: none
+		sourceColumn: sub_channel
+
+	column region
+		dataType: string
+		lineageTag: c0553612-2e0f-581c-bb7f-5280b325fd16
+		summarizeBy: none
+		sourceColumn: region
+
+	column distributor_id
+		dataType: string
+		lineageTag: 80c96670-2492-54db-8b9f-4c7771006521
+		summarizeBy: none
+		sourceColumn: distributor_id
+
+	column monthly_category_potential_idr
+		dataType: double
+		formatString: #,0
+		lineageTag: 2fa71f3a-bb4b-594f-b0ee-3b82a0d5777d
+		summarizeBy: sum
+		sourceColumn: monthly_category_potential_idr
+
+	partition dim_outlet = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\dim_outlet.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"outlet_id", type text}, {"outlet_name", type text}, {"channel", type text}, {"sub_channel", type text}, {"region", type text}, {"distributor_id", type text}, {"monthly_category_potential_idr", type number}})
+				in
+				    ChangedType
+

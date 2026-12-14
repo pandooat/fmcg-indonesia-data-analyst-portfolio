@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "016eb9e35f4e5cb38fb2",
+  "displayName": "2. RTM & Stock Health",
+  "displayOption": "FitToPage",
+  "height": 810,
+  "width": 1440
+}

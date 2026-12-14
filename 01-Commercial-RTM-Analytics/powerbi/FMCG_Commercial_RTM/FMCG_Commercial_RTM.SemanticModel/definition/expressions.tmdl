@@ -1,0 +1,5 @@
+expression DataFolderPath = "C:\fmcg-portfolio\01-Commercial-RTM-Analytics\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: ad851a56-e5f8-5bc4-8679-943f4c28200a
+
+	annotation PBI_ResultType = Text
+

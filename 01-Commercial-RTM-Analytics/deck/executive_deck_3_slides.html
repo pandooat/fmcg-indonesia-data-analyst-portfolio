@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Commercial &amp; RGM Review — Indonesia FMCG (2024–2025)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-canvas:     #F3F8F6;
+      --bg-dark:       #0B1F1A;
+      --surface-card:  #FFFFFF;
+      --surface-tint:  #E3F4EE;
+      --surface-soft:  #D2F0E6;
+      --teal:          #0D9488;
+      --teal-deep:     #0F766E;
+      --emerald:       #10B981;
+      --emerald-hi:    #34D399;
+      --rose-bg:       #FDECEE;
+      --rose-border:   #F7C5CC;
+      --rose:          #D92D46;
+      --amber-bg:      #FEF3C7;
+      --amber:         #B45309;
+      --ink:           #0B1F1A;
+      --ink-body:      #1E352F;
+      --ink-muted:     #476059;
+      --border:        #D6E7E0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @page { size: 1600px 900px; margin: 0; }
+
+    body {
+      background: #101c19;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media print {
+      body { background: none; padding: 0; gap: 0; display: block; }
+      .slide { page-break-after: always; break-after: page; box-shadow: none !important; }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+
+    .slide {
+      width: 1600px;
+      height: 900px;
+      background:
+        radial-gradient(circle at 92% 8%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+        linear-gradient(180deg, #FAFDFC 0%, var(--bg-canvas) 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      color: var(--ink);
+    }
+
+    /* TOP BOARDROOM HEADER */
+    .hdr {
+      background: linear-gradient(135deg, #0E2B23 0%, var(--bg-dark) 100%);
+      color: #F7FAF9;
+      padding: 18px 44px 20px 44px;
+      border-bottom: 4px solid var(--teal);
+      flex-shrink: 0;
+    }
+    .hdr-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-hi);
+    }
+    .hdr-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #D7EAE3;
+      text-transform: none;
+      letter-spacing: 0.01em;
+    }
+    .hdr-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--emerald-hi);
+    }
+    .hdr-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.028em;
+      line-height: 1.15;
+      color: #FFFFFF;
+    }
+    .hdr-title span { color: var(--emerald-hi); }
+
+    /* BODY */
+    .body {
+      flex: 1;
+      padding: 20px 44px 16px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    /* FOOTER */
+    .ftr {
+      padding: 10px 44px 14px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.72);
+      flex-shrink: 0;
+    }
+    .ftr strong { color: var(--teal-deep); }
+
+    /* SLIDE 1 COMPONENTS */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .kpi {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border);
+      border-top: 5px solid var(--teal);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: 0 6px 18px rgba(11, 31, 26, 0.045);
+    }
+    .kpi--rose { border-top-color: var(--rose); }
+    .kpi--amber { border-top-color: var(--amber); }
+    .kpi-k { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-muted); }
+    .kpi-v { font-family: 'Inter', sans-serif; font-size: 34px; font-weight: 900; letter-spacing: -0.03em; color: var(--ink); margin: 4px 0 3px 0; }
+    .kpi--rose .kpi-v { color: var(--rose); }
+    .kpi--amber .kpi-v { color: var(--amber); }
+    .kpi-s { font-size: 14px; font-weight: 600; color: var(--ink-body); }
+
+    .s1-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      min-height: 0;
+    }
+    .card {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 0 8px 22px rgba(11, 31, 26, 0.045);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .card-h {
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: var(--surface-tint);
+      color: var(--teal-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pill--rose { background: var(--rose-bg); color: var(--rose); }
+
+    .chart-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .chart-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .scqa-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .scqa-item {
+      background: #F6FAF8;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--teal);
+      border-radius: 12px;
+      padding: 12px 15px;
+    }
+    .scqa-item--rose { background: #FFF7F8; border-color: var(--rose-border); border-left-color: var(--rose); }
+    .scqa-tag { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal-deep); margin-bottom: 4px; }
+    .scqa-item--rose .scqa-tag { color: var(--rose); }
+    .scqa-p { font-size: 15px; font-weight: 600; line-height: 1.38; color: var(--ink-body); }
+    .scqa-p strong { color: var(--ink); font-weight: 800; }
+
+    /* SLIDE 2 COMPONENTS */
+    .s2-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1.05fr 0.95fr;
+      gap: 14px;
+      min-height: 0;
+    }
+    .mini-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      margin-top: 4px;
+    }
+    .mini-tbl th {
+      background: var(--bg-dark);
+      color: #F7FAF9;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: left;
+      padding: 9px 10px;
+    }
+    .mini-tbl td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--ink-body);
+    }
+    .mini-tbl tr.row-bad td { background: #FFF5F6; color: var(--rose); }
+    .mini-tbl tr.row-good td { background: #F4FBF8; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .badge-ok { background: var(--surface-soft); color: var(--teal-deep); }
+    .badge-bad { background: var(--rose-bg); color: var(--rose); }
+    .note-box {
+      margin-top: auto;
+      background: var(--surface-tint);
+      border: 1px solid #B7DDD0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.32;
+    }
+    .note-box span { color: var(--teal-deep); }
+
+    /* SLIDE 3 COMPONENTS */
+    .s3-cols {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      min-height: 0;
+    }
+    .track {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(11, 31, 26, 0.05);
+    }
+    .track--hi {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EEF9F5 100%);
+      border: 2px solid #74CBB6;
+    }
+    .tr-top { display: flex; align-items: center; justify-content: space-between; }
+    .tr-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: var(--bg-dark);
+      color: var(--emerald-hi);
+    }
+    .tr-win { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 700; color: var(--teal-deep); }
+    .tr-title { font-family: 'Inter', sans-serif; font-size: 22px; font-weight: 900; color: var(--ink); line-height: 1.18; }
+    .tr-owner { font-size: 14px; font-weight: 700; color: var(--ink-muted); }
+    .tr-list { display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .tr-li {
+      background: #F5FAF8;
+      border: 1px solid #DCECE5;
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.34;
+      color: var(--ink-body);
+    }
+    .tr-li strong { color: var(--ink); font-weight: 800; }
+    .tr-impact {
+      background: var(--surface-tint);
+      border: 1.5px solid #9DDAC7;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tr-impact-k { font-size: 12.5px; font-weight: 800; text-transform: uppercase; color: var(--teal-deep); }
+    .tr-impact-v { font-family: 'Inter', sans-serif; font-size: 21px; font-weight: 900; color: var(--ink); }
+
+    .gov-bar {
+      background: var(--bg-dark);
+      color: #F7FAF9;
+      border-radius: 14px;
+      padding: 14px 22px;
+      display: grid;
+      grid-template-columns: 240px repeat(4, 1fr);
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .gov-h { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 900; color: var(--emerald-hi); text-transform: uppercase; letter-spacing: 0.05em; }
+    .gov-item { border-left: 2px solid #1E3E35; padding-left: 12px; }
+    .gov-k { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 700; color: var(--emerald-hi); }
+    .gov-v { font-size: 13.5px; font-weight: 600; color: #D7EAE3; margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       SLIDE 1: EXECUTIVE SUMMARY & RP IMPACT (ANSWER-FIRST)
+       ========================================================================= -->
+  <section class="slide" id="slide-01">
+    <header class="hdr">
+      <div class="hdr-meta">
+        <span>Monthly Business Review · Commercial, RTM &amp; RGM Audit (FY 2024–2025)</span>
+        <span class="hdr-right">
+          <img class="hdr-avatar" src="profile-avatar.jpg" alt="@pandupramana" />
+          <span>Commercial Data Analytics Portfolio · Slide 1 / 3</span>
+        </span>
+      </div>
+      <h1 class="hdr-title">NSV Tumbuh <span>+16.1% (Rp57.89 M)</span>, Namun Audit 3-Tier Mengungkap Rp388 Jt Kebocoran &amp; +Rp4.56 M/Thn Peluang Ekspansi</h1>
+    </header>
+
+    <main class="body">
+      <section class="kpi-strip">
+        <div class="kpi">
+          <div class="kpi-k">2025 Net Sales Value (NSV)</div>
+          <div class="kpi-v">Rp57.89 M</div>
+          <div class="kpi-s">+Rp8.02 M (+16.1% YoY) · Clean Retur</div>
+        </div>
+        <div class="kpi kpi--rose">
+          <div class="kpi-k">SLOB Risk (Channel Stuffing)</div>
+          <div class="kpi-v">Rp173.1 Jt</div>
+          <div class="kpi-s">Jatim (DOH 44.6d) &amp; Jabar (41.2d)</div>
+        </div>
+        <div class="kpi kpi--rose">
+          <div class="kpi-k">MT Trade Promo Net Loss</div>
+          <div class="kpi-v">-Rp215.1 Jt</div>
+          <div class="kpi-s">ROI 0.38x · TTS 27.0% vs Lift +18.0%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-k">WD Expansion Upside (70%)</div>
+          <div class="kpi-v">+Rp4.56 M/th</div>
+          <div class="kpi-s">Sumatera &amp; Sulawesi (SIH 32–34%)</div>
+        </div>
+      </section>
+
+      <section class="s1-main">
+        <div class="card">
+          <div class="card-h">
+            <span>Price-Volume-Mix (PVM) Bridge: 2024 → 2025</span>
+            <span class="pill">Reconciliation Diff: Rp0</span>
+          </div>
+          <div class="chart-box">
+            <img src="../outputs/charts/02_pvm_bridge_waterfall.png" alt="PVM Bridge Waterfall" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <span>Executive Synthesis (SCQA Framework)</span>
+            <span class="pill pill--rose">3 Immediate Decisions</span>
+          </div>
+          <div class="scqa-list">
+            <div class="scqa-item">
+              <div class="scqa-tag">1. Situation — Pertumbuhan Inti Sehat</div>
+              <p class="scqa-p">Dari 30,291 transaksi bersih 2025 (setelah menyaring 1.47% retur), <strong>52% pertumbuhan NSV (+Rp4.18 M)</strong> didorong volume riil, diikuti Price (+30%) dan Mix premium (+18%).</p>
+            </div>
+            <div class="scqa-item scqa-item--rose">
+              <div class="scqa-tag">2. Complication — 3 Kebocoran Tersembunyi</div>
+              <p class="scqa-p">Dorongan target Q4 memicu <strong>Channel Stuffing Jatim &amp; Jabar</strong> sementara Kalimantan kritis <strong>OOS (DOH 6.8 hr)</strong>. Promo MT memakan TTS 27% dengan <strong>ROI 0.38x (rugi)</strong>.</p>
+            </div>
+            <div class="scqa-item">
+              <div class="scqa-tag">3. Answer — Prioritas Keputusan Direksi</div>
+              <p class="scqa-p"><strong>(a)</strong> Stop push Primary Jatim/Jabar 30 hr &amp; re-route ke Kalimantan; <strong>(b)</strong> Cap TTS MT ≤18% via bundle; <strong>(c)</strong> Kejar WD 70% Sumatera/Sulawesi untuk buka <strong>+Rp4.56 M/thn</strong>.</p>
+            </div>
+            <div class="scqa-item">
+              <div class="scqa-tag">4. Hygiene Note — Ramadan Hijriah Shift</div>
+              <p class="scqa-p">Penurunan Masehi April <strong>-12.9% YoY itu palsu</strong> (Lebaran maju 10 hari). Secara YTD Jan–Apr bisnis justru naik <strong>+13.3%</strong> — hindari panik promo pasca-Lebaran.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ftr">
+      <span>Sumber: <strong>fmcg_indonesia.db</strong> (61,209 Secondary, 2,688 Primary, 1,344 Inventory, 2,688 NielsenIQ Audit rows · Net of Returns)</span>
+      <span>Slide 1 of 3 · Executive Summary</span>
+    </footer>
+  </section>
+
+  <!-- =========================================================================
+       SLIDE 2: DIAGNOSTIC DEEP DIVE (ROOT CAUSE EVIDENCE)
+       ========================================================================= -->
+  <section class="slide" id="slide-02">
+    <header class="hdr">
+      <div class="hdr-meta">
+        <span>Diagnostic Deep Dive · 3-Tier Sales, NielsenIQ Audit, RGM Promo ROI &amp; Seasonality</span>
+        <span class="hdr-right">
+          <img class="hdr-avatar" src="profile-avatar.jpg" alt="@pandupramana" />
+          <span>Commercial Data Analytics Portfolio · Slide 2 / 3</span>
+        </span>
+      </div>
+      <h1 class="hdr-title">Akar Masalah Terkonsentrasi di <span>3 Titik Kritis</span>: Stuffing vs OOS, Promo MT 0.38x, &amp; Celah WD Luar Jawa</h1>
+    </header>
+
+    <main class="body">
+      <section class="s2-grid">
+        <div class="card">
+          <div class="card-h">
+            <span>1. Stock Health: Channel Stuffing Jawa vs OOS Kalimantan</span>
+            <span class="pill pill--rose">Des 2025</span>
+          </div>
+          <div class="chart-box">
+            <img src="../outputs/charts/01_stock_health_doh_ps_ratio.png" alt="Stock Health DOH" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <span>2. NielsenIQ Matrix: Peluang Ekspansi Sumatera &amp; Sulawesi</span>
+            <span class="pill">SIH &gt; 31% · WD &lt; 54%</span>
+          </div>
+          <div class="chart-box">
+            <img src="../outputs/charts/03_distribution_wd_vs_sih_matrix.png" alt="Distribution Matrix" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <span>3. Clean Trade Promo ROI per Channel (Non-Ramadan Baseline)</span>
+            <span class="pill pill--rose">MT ROI = 0.38x</span>
+          </div>
+          <table class="mini-tbl">
+            <thead>
+              <tr>
+                <th>Channel</th>
+                <th>Promo TTS</th>
+                <th>Gross Lift</th>
+                <th>Inc. GP</th>
+                <th>Inc. Spend</th>
+                <th>ROI</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-good">
+                <td>General Trade</td>
+                <td>11.9%</td>
+                <td>+46.5%</td>
+                <td>Rp244.1 Jt</td>
+                <td>Rp141.8 Jt</td>
+                <td><strong>1.72x</strong></td>
+                <td><span class="badge badge-ok">PROFITABLE</span></td>
+              </tr>
+              <tr class="row-good">
+                <td>E-Commerce</td>
+                <td>18.8%</td>
+                <td>+86.5%</td>
+                <td>Rp485.8 Jt</td>
+                <td>Rp314.3 Jt</td>
+                <td><strong>1.55x</strong></td>
+                <td><span class="badge badge-ok">PROFITABLE</span></td>
+              </tr>
+              <tr class="row-bad">
+                <td>Modern Trade</td>
+                <td>27.0%</td>
+                <td>+18.0%</td>
+                <td>Rp132.8 Jt</td>
+                <td>Rp347.9 Jt</td>
+                <td><strong>0.38x</strong></td>
+                <td><span class="badge badge-bad">VALUE DESTROYING</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="note-box">
+            <span>Insight RGM:</span> Promo MT menghabiskan <strong>Rp347.9 Jt</strong> trade spend namun hanya mencetak Rp132.8 Jt GP (rugi bersih <strong>Rp215.1 Jt</strong>). Alihkan ke mekanisme bundle dengan batas TTS ≤18%.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <span>4. Seasonality Audit: Kenapa April -12.9% YoY Itu Palsu</span>
+            <span class="pill">YTD Jan–Apr +13.3%</span>
+          </div>
+          <div class="chart-box">
+            <img src="../outputs/charts/04_ramadan_masehi_vs_hijriah.png" alt="Ramadan Alignment" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ftr">
+      <span>Metodologi: <strong>Per-Invoice-Line Non-Ramadan Baseline</strong> (bebas bias hari campuran) · Sanitasi <strong>is_returned = 0</strong></span>
+      <span>Slide 2 of 3 · Diagnostic Deep Dive</span>
+    </footer>
+  </section>
+
+  <!-- =========================================================================
+       SLIDE 3: PRIORITIZED 90-DAY ACTION PLAN & GOVERNANCE
+       ========================================================================= -->
+  <section class="slide" id="slide-03">
+    <header class="hdr">
+      <div class="hdr-meta">
+        <span>Prioritized Commercial &amp; Supply Chain Action Plan · Next 90 Days</span>
+        <span class="hdr-right">
+          <img class="hdr-avatar" src="profile-avatar.jpg" alt="@pandupramana" />
+          <span>Commercial Data Analytics Portfolio · Slide 3 / 3</span>
+        </span>
+      </div>
+      <h1 class="hdr-title">Rencana Aksi 90 Hari: <span>Amankan Rp388 Jt Margin</span> &amp; Buka Upside <span>+Rp4.56 M/Tahun</span> Tanpa Tambah Budget</h1>
+    </header>
+
+    <main class="body">
+      <section class="s3-cols">
+        <!-- TRACK 1 -->
+        <article class="track">
+          <div>
+            <div class="tr-top">
+              <span class="tr-num">Track 01 · Urgent</span>
+              <span class="tr-win">HARI 1 – 30</span>
+            </div>
+            <h2 class="tr-title" style="margin-top:10px;">Normalisasi Stok Jawa &amp; Tanggap Darurat OOS Kalimantan</h2>
+            <p class="tr-owner">Owner: VP Sales, ASM Jatim/Jabar &amp; Supply Chain Lead</p>
+          </div>
+          <div class="tr-list">
+            <div class="tr-li"><strong>1. Tahan Sell-In Jatim &amp; Jabar:</strong> Rem pengiriman Primary 30 hari sampai DOH turun dari 41–45 hr ke rentang sehat <strong>18–21 hari</strong>.</div>
+            <div class="tr-li"><strong>2. Geser Insentif Salesman:</strong> Ubah bobot bonus dari Primary ke <strong>Secondary Sales &amp; Active Outlet</strong> untuk menghilangkan kebiasaan <em>hockey-stick</em> akhir bulan.</div>
+            <div class="tr-li"><strong>3. Re-Route &amp; Expedite Kalimantan:</strong> Alihkan stok segar ke Kalimantan agar DOH naik dari <strong>6.8 hr → 25–30 hr</strong> (aman dari lead time kapal laut).</div>
+          </div>
+          <div class="tr-impact">
+            <div>
+              <div class="tr-impact-k">Target Dampak 30 Hari</div>
+              <div class="tr-impact-v">Save Rp173.1 Jt SLOB</div>
+            </div>
+            <span class="pill">DOH 18–30d</span>
+          </div>
+        </article>
+
+        <!-- TRACK 2 -->
+        <article class="track track--hi">
+          <div>
+            <div class="tr-top">
+              <span class="tr-num">Track 02 · Profit</span>
+              <span class="tr-win">HARI 15 – 60</span>
+            </div>
+            <h2 class="tr-title" style="margin-top:10px;">Restrukturisasi Promo Modern Trade (Stop Value Destruction)</h2>
+            <p class="tr-owner">Owner: RGM Lead &amp; Key Account Manager (Alfamart/IDM)</p>
+          </div>
+          <div class="tr-list">
+            <div class="tr-li"><strong>1. Hentikan Diskon Dalam 27%:</strong> Terapkan pagar persetujuan (<em>approval gate</em>) untuk semua promo MT dengan estimasi <strong>TTS &gt; 18%</strong> atau proyeksi ROI &lt; 1.0x.</div>
+            <div class="tr-li"><strong>2. Ganti ke Cross-SKU Bundle:</strong> Alihkan potongan single-SKU menjadi <strong>Bundle (Core Refill + Trial Beauty)</strong> saat Payday untuk menaikkan Drop Size &amp; cegah <em>pantry loading</em>.</div>
+            <div class="tr-li"><strong>3. Realokasi Budget ke High-ROI:</strong> Pindahkan 35% dana promo MT rugi ke program <strong>GT (ROI 1.72x)</strong> &amp; <strong>E-Commerce (ROI 1.55x)</strong>.</div>
+          </div>
+          <div class="tr-impact">
+            <div>
+              <div class="tr-impact-k">Target Dampak Margin</div>
+              <div class="tr-impact-v">+Rp215+ Jt GP / Thn</div>
+            </div>
+            <span class="pill">MT ROI ≥ 1.1x</span>
+          </div>
+        </article>
+
+        <!-- TRACK 3 -->
+        <article class="track">
+          <div>
+            <div class="tr-top">
+              <span class="tr-num">Track 03 · Growth</span>
+              <span class="tr-win">HARI 30 – 90</span>
+            </div>
+            <h2 class="tr-title" style="margin-top:10px;">Ekspansi WD Sumatera–Sulawesi &amp; Defend Price GT Jawa</h2>
+            <p class="tr-owner">Owner: RTM Manager, Trade Marketing &amp; Regional Sales</p>
+          </div>
+          <div class="tr-list">
+            <div class="tr-li"><strong>1. Ekspansi Listing Sumatera &amp; Sulawesi:</strong> Dorong WD dari <strong>~51% → 70%</strong> pada outlet MT &amp; Top Pareto Grosir (memanfaatkan daya tarik tinggi SIH 32–34%).</div>
+            <div class="tr-li"><strong>2. Naikkan LPB Warung (1.67 → 2.2):</strong> Program <em>combo order</em> Sachet + Core SKU untuk menaikkan Drop Size warung dari Rp380rb ke Rp500rb+.</div>
+            <div class="tr-li"><strong>3. Defend Price Index GT Jateng/Jatim:</strong> Turunkan Price Index dari <strong>119 → ≤112</strong> via bonus gramasi/banding sachet guna meredam <em>downtrading</em> ke brand lokal.</div>
+          </div>
+          <div class="tr-impact">
+            <div>
+              <div class="tr-impact-k">Potensi Upside NSV</div>
+              <div class="tr-impact-v">+Rp4.56 M / Tahun</div>
+            </div>
+            <span class="pill">WD ≥ 70%</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="gov-bar">
+        <div class="gov-h">Power BI Automated<br/>S&amp;OP Guardrails</div>
+        <div class="gov-item">
+          <div class="gov-k">P/S Ratio &gt; 1.15</div>
+          <div class="gov-v">Auto-alert Channel Stuffing di MBR mingguan</div>
+        </div>
+        <div class="gov-item">
+          <div class="gov-k">DOH &lt; 12d / &gt; 30d</div>
+          <div class="gov-v">Trigger re-alokasi stok Jawa ↔ Luar Jawa</div>
+        </div>
+        <div class="gov-item">
+          <div class="gov-k">Promo ROI &lt; 1.0x</div>
+          <div class="gov-v">Wajib review ulang mekanisme oleh RGM Lead</div>
+        </div>
+        <div class="gov-item">
+          <div class="gov-k">Hijriah-Aligned</div>
+          <div class="gov-v">Standar pelaporan Ramadan (R-4 s/d L+2)</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ftr">
+      <span>Deliverable Portofolio #1 · Siap dipresentasikan dalam <strong>3 Menit</strong> saat User Interview Commercial / RGM Data Analyst FMCG MNC</span>
+      <span>Slide 3 of 3 · 90-Day Action Plan</span>
+    </footer>
+  </section>
+
+</body>
+</html>

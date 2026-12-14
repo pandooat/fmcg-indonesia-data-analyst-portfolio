@@ -1,0 +1,87 @@
+table dim_calendar
+	lineageTag: b16954d4-c292-5afb-adf4-5b415d4e608c
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: ee50eebe-7022-59b4-84ff-c43378e8e4bb
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 78a8d812-1ffb-501a-904d-b9cf91616546
+		summarizeBy: none
+		sourceColumn: year
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d9189ab-033a-5d88-bb73-185b9cd89d36
+		summarizeBy: none
+		sourceColumn: month
+
+	column week_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 84d4e7b7-ff14-50d9-9f0e-efeea7af1891
+		summarizeBy: none
+		sourceColumn: week_num
+
+	column is_payday
+		dataType: int64
+		formatString: 0
+		lineageTag: ddd199cf-15f4-5de2-aeff-0e80821f04d2
+		summarizeBy: none
+		sourceColumn: is_payday
+
+	column is_double_date
+		dataType: int64
+		formatString: 0
+		lineageTag: 01a7847e-3b9d-52f3-bb98-1584187380dd
+		summarizeBy: none
+		sourceColumn: is_double_date
+
+	column hijri_ramadan_week
+		dataType: string
+		lineageTag: 76605158-1a12-5f5c-8584-1ee583a6695f
+		summarizeBy: none
+		sourceColumn: hijri_ramadan_week
+		sortByColumn: hijri_week_order
+
+	column hijri_week_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b0876f8b-b4cb-5bc6-aecc-66ac3c34824e
+		summarizeBy: none
+		sourceColumn: hijri_week_order
+
+	partition dim_calendar = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\dim_calendar.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"date", type date}, {"year", Int64.Type}, {"month", Int64.Type}, {"week_num", Int64.Type}, {"is_payday", Int64.Type}, {"is_double_date", Int64.Type}, {"hijri_ramadan_week", type text}}),
+				    AddedOrder = Table.AddColumn(ChangedType, "hijri_week_order", each
+				        if [hijri_ramadan_week] = "R-4" then 1
+				        else if [hijri_ramadan_week] = "R-3" then 2
+				        else if [hijri_ramadan_week] = "R-2" then 3
+				        else if [hijri_ramadan_week] = "R-1" then 4
+				        else if [hijri_ramadan_week] = "RAMADAN_W1" then 5
+				        else if [hijri_ramadan_week] = "RAMADAN_W2" then 6
+				        else if [hijri_ramadan_week] = "RAMADAN_W3" then 7
+				        else if [hijri_ramadan_week] = "RAMADAN_W4" then 8
+				        else if [hijri_ramadan_week] = "LEBARAN_W" then 9
+				        else if [hijri_ramadan_week] = "L+1" then 10
+				        else if [hijri_ramadan_week] = "L+2" then 11
+				        else 99, Int64.Type)
+				in
+				    AddedOrder
+

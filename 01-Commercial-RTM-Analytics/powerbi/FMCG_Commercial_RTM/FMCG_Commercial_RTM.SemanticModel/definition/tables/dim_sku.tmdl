@@ -1,0 +1,72 @@
+table dim_sku
+	lineageTag: 8e20b408-d1e1-5bd8-8aab-e0d66f4cc044
+
+	column sku_id
+		dataType: string
+		isKey
+		lineageTag: 206c90ad-e7cb-58ed-ba75-be3a02eedb09
+		summarizeBy: none
+		sourceColumn: sku_id
+
+	column sku_name
+		dataType: string
+		lineageTag: 18aaa2fa-418a-54c7-8c5c-1ae10b3fa44c
+		summarizeBy: none
+		sourceColumn: sku_name
+
+	column brand
+		dataType: string
+		lineageTag: 81c331c5-2414-58fc-ba6e-5027407d6b3c
+		summarizeBy: none
+		sourceColumn: brand
+
+	column category
+		dataType: string
+		lineageTag: 290c050d-505f-5c42-925a-ae7e43262eee
+		summarizeBy: none
+		sourceColumn: category
+
+	column pack_tier
+		dataType: string
+		lineageTag: 31c82bbc-779b-5ca8-ab58-0680cb4bd447
+		summarizeBy: none
+		sourceColumn: pack_tier
+
+	column uom_pcs_per_carton
+		dataType: int64
+		formatString: #,0
+		lineageTag: c82d0b0d-89f2-5198-99c8-d5adee665b6e
+		summarizeBy: none
+		sourceColumn: uom_pcs_per_carton
+
+	column volume_ml_or_g
+		dataType: int64
+		formatString: #,0
+		lineageTag: 34dae525-a8bd-57b3-b27c-58e14e7ff54b
+		summarizeBy: none
+		sourceColumn: volume_ml_or_g
+
+	column list_price_per_carton
+		dataType: double
+		formatString: #,0
+		lineageTag: 547646fd-ba37-5159-b1dd-b9afa0423bb6
+		summarizeBy: none
+		sourceColumn: list_price_per_carton
+
+	column cogs_per_carton
+		dataType: double
+		formatString: #,0
+		lineageTag: 55e33942-b813-56c6-a92a-f69c632f769f
+		summarizeBy: none
+		sourceColumn: cogs_per_carton
+
+	partition dim_sku = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\dim_sku.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"sku_id", type text}, {"sku_name", type text}, {"brand", type text}, {"category", type text}, {"pack_tier", type text}, {"uom_pcs_per_carton", Int64.Type}, {"volume_ml_or_g", Int64.Type}, {"list_price_per_carton", type number}, {"cogs_per_carton", type number}})
+				in
+				    ChangedType
+

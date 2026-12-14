@@ -1,0 +1,33 @@
+table dim_pnl_bridge
+	lineageTag: 467f0ef6-5f1f-56e6-87ba-6ed454d474cc
+
+	column step_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6beb8a15-713e-58d3-93c6-2c8e5a864888
+		summarizeBy: none
+		sourceColumn: step_order
+
+	column step_label
+		dataType: string
+		lineageTag: e64c9b70-6a27-54bf-9f69-3b4c8c21e826
+		summarizeBy: none
+		sourceColumn: step_label
+		sortByColumn: step_order
+
+	partition dim_pnl_bridge = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [step_order = Int64.Type, step_label = text],
+				        {
+				            {1, "Gross Sales (GSV)"},
+				            {2, "Trade Spend (-TTS)"},
+				            {3, "COGS (-HPP)"}
+				        }
+				    )
+				in
+				    Source
+

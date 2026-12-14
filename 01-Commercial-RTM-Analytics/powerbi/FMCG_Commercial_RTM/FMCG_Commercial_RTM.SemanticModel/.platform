@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "FMCG_Commercial_RTM"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "98a6f1d9-d2b3-4070-b5f6-bf94de152ab6"
+  }
+}

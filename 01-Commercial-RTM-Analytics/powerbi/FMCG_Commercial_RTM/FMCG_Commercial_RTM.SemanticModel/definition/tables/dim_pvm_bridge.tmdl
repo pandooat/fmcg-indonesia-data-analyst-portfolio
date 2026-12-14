@@ -1,0 +1,34 @@
+table dim_pvm_bridge
+	lineageTag: ee3384d1-7601-5510-96f5-02156056c498
+
+	column step_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3de8aed4-24d2-5ecf-9be4-8570bc45b03f
+		summarizeBy: none
+		sourceColumn: step_order
+
+	column step_label
+		dataType: string
+		lineageTag: 376fbb0a-04fc-5f38-8558-defa1518589a
+		summarizeBy: none
+		sourceColumn: step_label
+		sortByColumn: step_order
+
+	partition dim_pvm_bridge = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [step_order = Int64.Type, step_label = text],
+				        {
+				            {1, "LY NSV Base"},
+				            {2, "Volume Effect"},
+				            {3, "Mix Effect"},
+				            {4, "Price Effect"}
+				        }
+				    )
+				in
+				    Source
+

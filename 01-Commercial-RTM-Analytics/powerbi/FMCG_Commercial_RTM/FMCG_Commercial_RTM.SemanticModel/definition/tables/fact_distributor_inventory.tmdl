@@ -1,0 +1,61 @@
+table fact_distributor_inventory
+	lineageTag: 9663eb3a-d891-5f91-ba15-cb7f308c4da5
+
+	column snapshot_month
+		dataType: string
+		lineageTag: 8e134444-f9ba-54c1-a4ff-333a5f5b7f09
+		summarizeBy: none
+		sourceColumn: snapshot_month
+
+	column month_start_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 824bb6a5-19a2-5000-a55b-65c74b5a7542
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column distributor_id
+		dataType: string
+		lineageTag: 6987f4b8-f398-5731-9493-cf49907e22cb
+		summarizeBy: none
+		sourceColumn: distributor_id
+
+	column region
+		dataType: string
+		lineageTag: ecdcd10e-0be5-5ea5-b2de-12661591db32
+		summarizeBy: none
+		sourceColumn: region
+
+	column sku_id
+		dataType: string
+		lineageTag: cda1eb27-64e0-544a-b353-ee39523c805d
+		summarizeBy: none
+		sourceColumn: sku_id
+
+	column ending_stock_cartons
+		dataType: int64
+		formatString: #,0
+		lineageTag: ddbc1c9a-7ca5-57d3-8a67-1e33b9b49944
+		summarizeBy: sum
+		sourceColumn: ending_stock_cartons
+
+	column near_expiry_cartons
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9f67c252-47a2-56ff-9039-0d26ea5468c2
+		summarizeBy: sum
+		sourceColumn: near_expiry_cartons
+
+	partition fact_distributor_inventory = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "\fact_distributor_inventory.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    AddedDate = Table.AddColumn(PromotedHeaders, "month_start_date", each Date.FromText([snapshot_month] & "-01"), type date),
+				    ChangedType = Table.TransformColumnTypes(AddedDate, {{"snapshot_month", type text}, {"distributor_id", type text}, {"region", type text}, {"sku_id", type text}, {"ending_stock_cartons", Int64.Type}, {"near_expiry_cartons", Int64.Type}})
+				in
+				    ChangedType
+
