@@ -1,0 +1,9 @@
+# Core Data & Analytics Pipeline
+pandas>=2.2.0
+numpy>=1.26.0
+scipy>=1.13.0
+matplotlib>=3.9.0
+
+# Vector PDF Executive Deck Rendering & Verification
+playwright>=1.45.0
+pypdf>=4.2.0
