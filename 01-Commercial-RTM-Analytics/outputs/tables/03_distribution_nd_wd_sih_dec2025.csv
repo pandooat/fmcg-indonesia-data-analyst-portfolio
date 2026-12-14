@@ -1,0 +1,15 @@
+region,channel,value_share_pct,nd_pct,wd_pct,sih_pct,price_index,monthly_upside_if_wd_70_bio_idr,strategic_action
+Sumatera,Modern Trade,17.13,32.8,49.8,34.4,110.6,0.15,PRIORITY EXPAND WD
+Sulawesi,Modern Trade,17.08,33.5,51.9,32.9,110.2,0.09,PRIORITY EXPAND WD
+Sumatera,General Trade,17.54,34.3,53.7,32.6,109.4,0.08,PRIORITY EXPAND WD
+Sulawesi,General Trade,16.5,33.0,51.7,31.9,110.5,0.06,PRIORITY EXPAND WD
+Central Java,Modern Trade,22.13,77.8,86.4,25.6,109.4,-0.09,MAINTAIN & OPTIMIZE ROS
+West Java,Modern Trade,21.63,74.9,85.1,25.4,111.0,-0.09,MAINTAIN & OPTIMIZE ROS
+Jabodetabek,General Trade,17.74,50.6,70.7,25.1,110.9,-0.0,MAINTAIN & OPTIMIZE ROS
+Kalimantan,Modern Trade,20.87,75.7,83.2,25.1,110.0,-0.04,MAINTAIN & OPTIMIZE ROS
+Kalimantan,General Trade,17.1,50.1,68.3,25.0,111.7,0.01,MAINTAIN & OPTIMIZE ROS
+East Java,Modern Trade,20.6,74.6,82.8,24.9,109.9,-0.06,MAINTAIN & OPTIMIZE ROS
+Jabodetabek,Modern Trade,21.03,75.3,85.4,24.6,109.9,-0.06,MAINTAIN & OPTIMIZE ROS
+West Java,General Trade,16.66,52.1,71.5,23.3,110.4,-0.01,MAINTAIN & OPTIMIZE ROS
+East Java,General Trade,14.83,50.2,71.3,20.8,119.3,-0.01,DEFEND PRICE / PROMO
+Central Java,General Trade,13.99,49.1,71.6,19.6,118.8,-0.01,DEFEND PRICE / PROMO

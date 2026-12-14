@@ -1,0 +1,3 @@
+tx_status,line_items,unique_invoices,pct_lines,gsv_bio_idr,nsv_bio_idr
+Valid Net Transaction,30291,11936,98.53,63.552,57.89
+Returned / Bad Goods,453,446,1.47,0.977,0.891

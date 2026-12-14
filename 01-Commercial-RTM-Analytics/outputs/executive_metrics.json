@@ -1,0 +1,496 @@
+{
+  "returns_audit": [
+    {
+      "tx_status": "Valid Net Transaction",
+      "line_items": 30291,
+      "unique_invoices": 11936,
+      "pct_lines": 98.53,
+      "gsv_bio_idr": 63.552,
+      "nsv_bio_idr": 57.89
+    },
+    {
+      "tx_status": "Returned / Bad Goods",
+      "line_items": 453,
+      "unique_invoices": 446,
+      "pct_lines": 1.47,
+      "gsv_bio_idr": 0.977,
+      "nsv_bio_idr": 0.891
+    }
+  ],
+  "channel_mix": [
+    {
+      "channel": "E-Commerce",
+      "sub_channel": "Official Store (Shopee/TikTok)",
+      "total_cartons": 47803,
+      "total_pcs": 511842,
+      "eq_vol_tons_or_kl": 331.0,
+      "gsv_bio_idr": 19.0,
+      "tts_pct_of_gsv": 8.6,
+      "nsv_bio_idr": 17.37,
+      "nsv_share_pct": 30.0,
+      "gross_margin_pct": 53.8
+    },
+    {
+      "channel": "Modern Trade",
+      "sub_channel": "Minimarket (Alfamart/Indomaret)",
+      "total_cartons": 50328,
+      "total_pcs": 641994,
+      "eq_vol_tons_or_kl": 361.3,
+      "gsv_bio_idr": 17.57,
+      "tts_pct_of_gsv": 11.5,
+      "nsv_bio_idr": 15.56,
+      "nsv_share_pct": 26.9,
+      "gross_margin_pct": 51.5
+    },
+    {
+      "channel": "General Trade",
+      "sub_channel": "Grosir",
+      "total_cartons": 73560,
+      "total_pcs": 6006912,
+      "eq_vol_tons_or_kl": 484.1,
+      "gsv_bio_idr": 15.72,
+      "tts_pct_of_gsv": 5.3,
+      "nsv_bio_idr": 14.89,
+      "nsv_share_pct": 25.7,
+      "gross_margin_pct": 47.2
+    },
+    {
+      "channel": "Modern Trade",
+      "sub_channel": "Supermarket",
+      "total_cartons": 27522,
+      "total_pcs": 354684,
+      "eq_vol_tons_or_kl": 199.2,
+      "gsv_bio_idr": 9.44,
+      "tts_pct_of_gsv": 11.5,
+      "nsv_bio_idr": 8.35,
+      "nsv_share_pct": 14.4,
+      "gross_margin_pct": 51.3
+    },
+    {
+      "channel": "General Trade",
+      "sub_channel": "Warung",
+      "total_cartons": 10230,
+      "total_pcs": 1201812,
+      "eq_vol_tons_or_kl": 59.8,
+      "gsv_bio_idr": 1.82,
+      "tts_pct_of_gsv": 5.3,
+      "nsv_bio_idr": 1.72,
+      "nsv_share_pct": 3.0,
+      "gross_margin_pct": 44.2
+    }
+  ],
+  "stock_health": [
+    {
+      "ym": "2025-12",
+      "region": "East Java",
+      "geo_zone": "Java (14-21d)",
+      "primary_ctn": 3911,
+      "secondary_ctn": 2815,
+      "ps_ratio": 1.39,
+      "doh_days": 44.6,
+      "slob_pct": 15.8,
+      "slob_value_mio_idr": 91.6,
+      "stock_health_status": "HIGH RISK: CHANNEL STUFFING"
+    },
+    {
+      "ym": "2025-12",
+      "region": "West Java",
+      "geo_zone": "Java (14-21d)",
+      "primary_ctn": 4359,
+      "secondary_ctn": 3162,
+      "ps_ratio": 1.38,
+      "doh_days": 41.2,
+      "slob_pct": 13.8,
+      "slob_value_mio_idr": 81.5,
+      "stock_health_status": "HIGH RISK: CHANNEL STUFFING"
+    },
+    {
+      "ym": "2025-12",
+      "region": "Sulawesi",
+      "geo_zone": "Outer Java (25-35d)",
+      "primary_ctn": 1380,
+      "secondary_ctn": 1408,
+      "ps_ratio": 0.98,
+      "doh_days": 28.5,
+      "slob_pct": 3.7,
+      "slob_value_mio_idr": 6.7,
+      "stock_health_status": "HEALTHY"
+    },
+    {
+      "ym": "2025-12",
+      "region": "Sumatera",
+      "geo_zone": "Outer Java (25-35d)",
+      "primary_ctn": 2369,
+      "secondary_ctn": 2259,
+      "ps_ratio": 1.05,
+      "doh_days": 27.9,
+      "slob_pct": 2.5,
+      "slob_value_mio_idr": 7.5,
+      "stock_health_status": "HEALTHY"
+    },
+    {
+      "ym": "2025-12",
+      "region": "Jabodetabek",
+      "geo_zone": "Java (14-21d)",
+      "primary_ctn": 2873,
+      "secondary_ctn": 3022,
+      "ps_ratio": 0.95,
+      "doh_days": 19.9,
+      "slob_pct": 2.4,
+      "slob_value_mio_idr": 7.3,
+      "stock_health_status": "HEALTHY"
+    },
+    {
+      "ym": "2025-12",
+      "region": "Central Java",
+      "geo_zone": "Java (14-21d)",
+      "primary_ctn": 2867,
+      "secondary_ctn": 2876,
+      "ps_ratio": 1.0,
+      "doh_days": 18.4,
+      "slob_pct": 2.6,
+      "slob_value_mio_idr": 6.1,
+      "stock_health_status": "HEALTHY"
+    },
+    {
+      "ym": "2025-12",
+      "region": "Kalimantan",
+      "geo_zone": "Outer Java (25-35d)",
+      "primary_ctn": 1255,
+      "secondary_ctn": 1694,
+      "ps_ratio": 0.74,
+      "doh_days": 6.8,
+      "slob_pct": 1.8,
+      "slob_value_mio_idr": 1.0,
+      "stock_health_status": "HIGH RISK: OOS"
+    }
+  ],
+  "distribution_audit": [
+    {
+      "region": "Sumatera",
+      "channel": "Modern Trade",
+      "value_share_pct": 17.13,
+      "nd_pct": 32.8,
+      "wd_pct": 49.8,
+      "sih_pct": 34.4,
+      "price_index": 110.6,
+      "monthly_upside_if_wd_70_bio_idr": 0.15,
+      "strategic_action": "PRIORITY EXPAND WD"
+    },
+    {
+      "region": "Sulawesi",
+      "channel": "Modern Trade",
+      "value_share_pct": 17.08,
+      "nd_pct": 33.5,
+      "wd_pct": 51.9,
+      "sih_pct": 32.9,
+      "price_index": 110.2,
+      "monthly_upside_if_wd_70_bio_idr": 0.09,
+      "strategic_action": "PRIORITY EXPAND WD"
+    },
+    {
+      "region": "Sumatera",
+      "channel": "General Trade",
+      "value_share_pct": 17.54,
+      "nd_pct": 34.3,
+      "wd_pct": 53.7,
+      "sih_pct": 32.6,
+      "price_index": 109.4,
+      "monthly_upside_if_wd_70_bio_idr": 0.08,
+      "strategic_action": "PRIORITY EXPAND WD"
+    },
+    {
+      "region": "Sulawesi",
+      "channel": "General Trade",
+      "value_share_pct": 16.5,
+      "nd_pct": 33.0,
+      "wd_pct": 51.7,
+      "sih_pct": 31.9,
+      "price_index": 110.5,
+      "monthly_upside_if_wd_70_bio_idr": 0.06,
+      "strategic_action": "PRIORITY EXPAND WD"
+    },
+    {
+      "region": "Central Java",
+      "channel": "Modern Trade",
+      "value_share_pct": 22.13,
+      "nd_pct": 77.8,
+      "wd_pct": 86.4,
+      "sih_pct": 25.6,
+      "price_index": 109.4,
+      "monthly_upside_if_wd_70_bio_idr": -0.09,
+      "strategic_action": "MAINTAIN & OPTIMIZE ROS"
+    },
+    {
+      "region": "West Java",
+      "channel": "Modern Trade",
+      "value_share_pct": 21.63,
+      "nd_pct": 74.9,
+      "wd_pct": 85.1,
+      "sih_pct": 25.4,
+      "price_index": 111.0,
+      "monthly_upside_if_wd_70_bio_idr": -0.09,
+      "strategic_action": "MAINTAIN & OPTIMIZE ROS"
+    },
+    {
+      "region": "Jabodetabek",
+      "channel": "General Trade",
+      "value_share_pct": 17.74,
+      "nd_pct": 50.6,
+      "wd_pct": 70.7,
+      "sih_pct": 25.1,
+      "price_index": 110.9,
+      "monthly_upside_if_wd_70_bio_idr": -0.0,
+      "strategic_action": "MAINTAIN & OPTIMIZE ROS"
+    },
+    {
+      "region": "Kalimantan",
+      "channel": "Modern Trade",
+      "value_share_pct": 20.87,
+      "nd_pct": 75.7,
+      "wd_pct": 83.2,
+      "sih_pct": 25.1,
+      "price_index": 110.0,
+      "monthly_upside_if_wd_70_bio_idr": -0.04,
+      "strategic_action": "MAINTAIN & OPTIMIZE ROS"
+    },
+    {
+      "region": "Kalimantan",
+      "channel": "General Trade",
+      "value_share_pct": 17.1,
+      "nd_pct": 50.1,
+      "wd_pct": 68.3,
+      "sih_pct": 25.0,
+      "price_index": 111.7,
+      "monthly_upside_if_wd_70_bio_idr": 0.01,
+      "strategic_action": "MAINTAIN & OPTIMIZE ROS"
+    },
+    {
+      "region": "East Java",
+      "channel": "Modern Trade",
+      "value_share_pct": 20.6,
+      "nd_pct": 74.6,
+      "wd_pct": 82.8,
+      "sih_pct": 24.9,
+      "price_index": 109.9,
+      "monthly_upside_if_wd_70_bio_idr": -0.06,
+      "strategic_action": "MAINTAIN & OPTIMIZE ROS"
+    },
+    {
+      "region": "Jabodetabek",
+      "channel": "Modern Trade",
+      "value_share_pct": 21.03,
+      "nd_pct": 75.3,
+      "wd_pct": 85.4,
+      "sih_pct": 24.6,
+      "price_index": 109.9,
+      "monthly_upside_if_wd_70_bio_idr": -0.06,
+      "strategic_action": "MAINTAIN & OPTIMIZE ROS"
+    },
+    {
+      "region": "West Java",
+      "channel": "General Trade",
+      "value_share_pct": 16.66,
+      "nd_pct": 52.1,
+      "wd_pct": 71.5,
+      "sih_pct": 23.3,
+      "price_index": 110.4,
+      "monthly_upside_if_wd_70_bio_idr": -0.01,
+      "strategic_action": "MAINTAIN & OPTIMIZE ROS"
+    },
+    {
+      "region": "East Java",
+      "channel": "General Trade",
+      "value_share_pct": 14.83,
+      "nd_pct": 50.2,
+      "wd_pct": 71.3,
+      "sih_pct": 20.8,
+      "price_index": 119.3,
+      "monthly_upside_if_wd_70_bio_idr": -0.01,
+      "strategic_action": "DEFEND PRICE / PROMO"
+    },
+    {
+      "region": "Central Java",
+      "channel": "General Trade",
+      "value_share_pct": 13.99,
+      "nd_pct": 49.1,
+      "wd_pct": 71.6,
+      "sih_pct": 19.6,
+      "price_index": 118.8,
+      "monthly_upside_if_wd_70_bio_idr": -0.01,
+      "strategic_action": "DEFEND PRICE / PROMO"
+    }
+  ],
+  "sales_force": [
+    {
+      "channel": "E-Commerce",
+      "sub_channel": "Official Store (Shopee/TikTok)",
+      "active_outlets_ao": 7,
+      "effective_calls_ec": 310,
+      "order_freq_per_ao": 44.3,
+      "lines_per_bill_lpb": 3.15,
+      "drop_size_mio_idr": 14.74,
+      "nsv_per_ao_mio_idr": 652.87,
+      "q4_nsv_bio_idr": 4.57
+    },
+    {
+      "channel": "General Trade",
+      "sub_channel": "Grosir",
+      "active_outlets_ao": 21,
+      "effective_calls_ec": 454,
+      "order_freq_per_ao": 21.6,
+      "lines_per_bill_lpb": 2.9,
+      "drop_size_mio_idr": 8.11,
+      "nsv_per_ao_mio_idr": 175.38,
+      "q4_nsv_bio_idr": 3.68
+    },
+    {
+      "channel": "Modern Trade",
+      "sub_channel": "Supermarket",
+      "active_outlets_ao": 14,
+      "effective_calls_ec": 240,
+      "order_freq_per_ao": 17.1,
+      "lines_per_bill_lpb": 3.04,
+      "drop_size_mio_idr": 7.85,
+      "nsv_per_ao_mio_idr": 134.5,
+      "q4_nsv_bio_idr": 1.88
+    },
+    {
+      "channel": "Modern Trade",
+      "sub_channel": "Minimarket (Alfamart/Indomaret)",
+      "active_outlets_ao": 42,
+      "effective_calls_ec": 913,
+      "order_freq_per_ao": 21.7,
+      "lines_per_bill_lpb": 3.0,
+      "drop_size_mio_idr": 4.05,
+      "nsv_per_ao_mio_idr": 88.0,
+      "q4_nsv_bio_idr": 3.7
+    },
+    {
+      "channel": "General Trade",
+      "sub_channel": "Warung",
+      "active_outlets_ao": 84,
+      "effective_calls_ec": 1117,
+      "order_freq_per_ao": 13.3,
+      "lines_per_bill_lpb": 1.67,
+      "drop_size_mio_idr": 0.38,
+      "nsv_per_ao_mio_idr": 5.11,
+      "q4_nsv_bio_idr": 0.43
+    }
+  ],
+  "pvm_bridge": {
+    "nsv_2024_bio_idr": 49.87,
+    "nsv_2025_bio_idr": 57.89,
+    "delta_nsv_bio_idr": 8.02,
+    "nsv_growth_pct": 16.1,
+    "volume_effect_bio_idr": 4.18,
+    "mix_effect_bio_idr": 1.43,
+    "price_effect_bio_idr": 2.41,
+    "reconciliation_diff_mio": -0.0
+  },
+  "promo_roi": [
+    {
+      "channel": "General Trade",
+      "avg_promo_tts_pct": 11.9,
+      "gross_lift_pct": 46.5,
+      "inc_gp_mio_idr": 244.1,
+      "inc_spend_mio_idr": 141.8,
+      "promo_roi": 1.72,
+      "rgm_verdict": "PROFITABLE"
+    },
+    {
+      "channel": "E-Commerce",
+      "avg_promo_tts_pct": 18.8,
+      "gross_lift_pct": 86.5,
+      "inc_gp_mio_idr": 485.8,
+      "inc_spend_mio_idr": 314.3,
+      "promo_roi": 1.55,
+      "rgm_verdict": "PROFITABLE"
+    },
+    {
+      "channel": "Modern Trade",
+      "avg_promo_tts_pct": 27.0,
+      "gross_lift_pct": 18.0,
+      "inc_gp_mio_idr": 132.8,
+      "inc_spend_mio_idr": 347.9,
+      "promo_roi": 0.38,
+      "rgm_verdict": "VALUE DESTROYING"
+    }
+  ],
+  "ramadan_greg": [
+    {
+      "periode": "1. Maret (Masehi)",
+      "nsv_2024_bio": 5.38,
+      "nsv_2025_bio": 6.38,
+      "yoy_growth_pct": 18.7
+    },
+    {
+      "periode": "2. April (Masehi)",
+      "nsv_2024_bio": 3.92,
+      "nsv_2025_bio": 3.42,
+      "yoy_growth_pct": -12.9
+    },
+    {
+      "periode": "3. YTD Jan-Apr (Normalized)",
+      "nsv_2024_bio": 17.52,
+      "nsv_2025_bio": 19.85,
+      "yoy_growth_pct": 13.3
+    }
+  ],
+  "ramadan_hijri": [
+    {
+      "hijri_ramadan_week": "R-2",
+      "nsv_2024_bio": 1.29,
+      "nsv_2025_bio": 1.32,
+      "hijri_yoy_pct": 2.3
+    },
+    {
+      "hijri_ramadan_week": "R-1",
+      "nsv_2024_bio": 1.09,
+      "nsv_2025_bio": 1.49,
+      "hijri_yoy_pct": 36.1
+    },
+    {
+      "hijri_ramadan_week": "RAMADAN_W1",
+      "nsv_2024_bio": 1.12,
+      "nsv_2025_bio": 1.41,
+      "hijri_yoy_pct": 25.4
+    },
+    {
+      "hijri_ramadan_week": "RAMADAN_W2",
+      "nsv_2024_bio": 1.2,
+      "nsv_2025_bio": 1.33,
+      "hijri_yoy_pct": 10.9
+    },
+    {
+      "hijri_ramadan_week": "RAMADAN_W3",
+      "nsv_2024_bio": 1.55,
+      "nsv_2025_bio": 1.58,
+      "hijri_yoy_pct": 1.8
+    },
+    {
+      "hijri_ramadan_week": "RAMADAN_W4",
+      "nsv_2024_bio": 1.37,
+      "nsv_2025_bio": 1.61,
+      "hijri_yoy_pct": 17.7
+    },
+    {
+      "hijri_ramadan_week": "LEBARAN_W",
+      "nsv_2024_bio": 0.49,
+      "nsv_2025_bio": 0.65,
+      "hijri_yoy_pct": 32.8
+    },
+    {
+      "hijri_ramadan_week": "L+1",
+      "nsv_2024_bio": 0.69,
+      "nsv_2025_bio": 0.62,
+      "hijri_yoy_pct": -9.7
+    },
+    {
+      "hijri_ramadan_week": "L+2",
+      "nsv_2024_bio": 0.9,
+      "nsv_2025_bio": 0.79,
+      "hijri_yoy_pct": -12.4
+    }
+  ]
+}

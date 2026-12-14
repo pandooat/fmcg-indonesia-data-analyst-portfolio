@@ -1,0 +1,9 @@
+sku_id,sku_name,brand,category,pack_tier,uom_pcs_per_carton,volume_ml_or_g,list_price_per_carton,cogs_per_carton
+SKU-001,CleanMax Liquid Detergent Sachet 22ml,CleanMax,Home Care,Entry Sachet,144,22,128000,74000
+SKU-002,CleanMax Liquid Detergent Pouch 750ml,CleanMax,Home Care,Core Refill,12,750,218000,122000
+SKU-003,CleanMax Concentrated Bottle 1.5L,CleanMax,Home Care,Premium Bottle,6,1500,295000,148000
+SKU-004,SilkGlow Shampoo Sachet 10ml,SilkGlow,Personal Care,Entry Sachet,288,10,240000,125000
+SKU-005,SilkGlow Shampoo Bottle 340ml,SilkGlow,Personal Care,Core Bottle,12,340,420000,195000
+SKU-006,SilkGlow Repair Serum 100ml,SilkGlow,Personal Care,Premium Beauty,12,100,780000,285000
+SKU-007,SegarTea Ready-to-Drink 350ml,SegarTea,Beverage,Impulse Single,24,350,96000,56000
+SKU-008,SegarTea Family Pack 1L,SegarTea,Beverage,Family Pack,12,1000,132000,72000

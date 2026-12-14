@@ -1,0 +1,6 @@
+channel,sub_channel,active_outlets_ao,effective_calls_ec,order_freq_per_ao,lines_per_bill_lpb,drop_size_mio_idr,nsv_per_ao_mio_idr,q4_nsv_bio_idr
+E-Commerce,Official Store (Shopee/TikTok),7,310,44.3,3.15,14.74,652.87,4.57
+General Trade,Grosir,21,454,21.6,2.9,8.11,175.38,3.68
+Modern Trade,Supermarket,14,240,17.1,3.04,7.85,134.5,1.88
+Modern Trade,Minimarket (Alfamart/Indomaret),42,913,21.7,3.0,4.05,88.0,3.7
+General Trade,Warung,84,1117,13.3,1.67,0.38,5.11,0.43

@@ -1,0 +1,169 @@
+outlet_id,outlet_name,channel,sub_channel,region,distributor_id,monthly_category_potential_idr
+OUT-0001,Warung JABO-01,General Trade,Warung,Jabodetabek,DIST-JKT-01,22885166
+OUT-0002,Warung JABO-02,General Trade,Warung,Jabodetabek,DIST-JKT-01,11272703
+OUT-0003,Warung JABO-03,General Trade,Warung,Jabodetabek,DIST-JKT-01,15998054
+OUT-0004,Warung JABO-04,General Trade,Warung,Jabodetabek,DIST-JKT-01,15018682
+OUT-0005,Warung JABO-05,General Trade,Warung,Jabodetabek,DIST-JKT-01,24719305
+OUT-0006,Warung JABO-06,General Trade,Warung,Jabodetabek,DIST-JKT-01,23589620
+OUT-0007,Warung JABO-07,General Trade,Warung,Jabodetabek,DIST-JKT-01,27662193
+OUT-0008,Warung JABO-08,General Trade,Warung,Jabodetabek,DIST-JKT-01,12443143
+OUT-0009,Warung JABO-09,General Trade,Warung,Jabodetabek,DIST-JKT-01,18774322
+OUT-0010,Warung JABO-10,General Trade,Warung,Jabodetabek,DIST-JKT-01,11363167
+OUT-0011,Warung JABO-11,General Trade,Warung,Jabodetabek,DIST-JKT-01,14932257
+OUT-0012,Warung JABO-12,General Trade,Warung,Jabodetabek,DIST-JKT-01,20351214
+OUT-0013,Grosir JABO-01,General Trade,Grosir,Jabodetabek,DIST-JKT-01,126873533
+OUT-0014,Grosir JABO-02,General Trade,Grosir,Jabodetabek,DIST-JKT-01,161764624
+OUT-0015,Grosir JABO-03,General Trade,Grosir,Jabodetabek,DIST-JKT-01,253101598
+OUT-0016,MTI Store JABO-01,Modern Trade,Minimarket (Alfamart/Indomaret),Jabodetabek,DIST-JKT-01,108568614
+OUT-0017,MTI Store JABO-02,Modern Trade,Minimarket (Alfamart/Indomaret),Jabodetabek,DIST-JKT-01,80093664
+OUT-0018,MTI Store JABO-03,Modern Trade,Minimarket (Alfamart/Indomaret),Jabodetabek,DIST-JKT-01,112458063
+OUT-0019,MTI Store JABO-04,Modern Trade,Minimarket (Alfamart/Indomaret),Jabodetabek,DIST-JKT-01,131777522
+OUT-0020,MTI Store JABO-05,Modern Trade,Minimarket (Alfamart/Indomaret),Jabodetabek,DIST-JKT-01,61320266
+OUT-0021,MTI Store JABO-06,Modern Trade,Minimarket (Alfamart/Indomaret),Jabodetabek,DIST-JKT-01,131460639
+OUT-0022,Supermarket JABO-01,Modern Trade,Supermarket,Jabodetabek,DIST-JKT-01,312798109
+OUT-0023,Supermarket JABO-02,Modern Trade,Supermarket,Jabodetabek,DIST-JKT-01,235494111
+OUT-0024,Official Store JABO-01,E-Commerce,Official Store (Shopee/TikTok),Jabodetabek,DIST-JKT-01,293375357
+OUT-0025,Warung WEST-01,General Trade,Warung,West Java,DIST-JBR-01,24611130
+OUT-0026,Warung WEST-02,General Trade,Warung,West Java,DIST-JBR-01,14619172
+OUT-0027,Warung WEST-03,General Trade,Warung,West Java,DIST-JBR-01,10693208
+OUT-0028,Warung WEST-04,General Trade,Warung,West Java,DIST-JBR-01,10757133
+OUT-0029,Warung WEST-05,General Trade,Warung,West Java,DIST-JBR-01,22844659
+OUT-0030,Warung WEST-06,General Trade,Warung,West Java,DIST-JBR-01,18919989
+OUT-0031,Warung WEST-07,General Trade,Warung,West Java,DIST-JBR-01,22194765
+OUT-0032,Warung WEST-08,General Trade,Warung,West Java,DIST-JBR-01,20948681
+OUT-0033,Warung WEST-09,General Trade,Warung,West Java,DIST-JBR-01,17833272
+OUT-0034,Warung WEST-10,General Trade,Warung,West Java,DIST-JBR-01,24867163
+OUT-0035,Warung WEST-11,General Trade,Warung,West Java,DIST-JBR-01,15294403
+OUT-0036,Warung WEST-12,General Trade,Warung,West Java,DIST-JBR-01,18087854
+OUT-0037,Grosir WEST-01,General Trade,Grosir,West Java,DIST-JBR-01,246572304
+OUT-0038,Grosir WEST-02,General Trade,Grosir,West Java,DIST-JBR-01,210194657
+OUT-0039,Grosir WEST-03,General Trade,Grosir,West Java,DIST-JBR-01,252144440
+OUT-0040,MTI Store WEST-01,Modern Trade,Minimarket (Alfamart/Indomaret),West Java,DIST-JBR-01,94907072
+OUT-0041,MTI Store WEST-02,Modern Trade,Minimarket (Alfamart/Indomaret),West Java,DIST-JBR-01,104416744
+OUT-0042,MTI Store WEST-03,Modern Trade,Minimarket (Alfamart/Indomaret),West Java,DIST-JBR-01,55175372
+OUT-0043,MTI Store WEST-04,Modern Trade,Minimarket (Alfamart/Indomaret),West Java,DIST-JBR-01,68785396
+OUT-0044,MTI Store WEST-05,Modern Trade,Minimarket (Alfamart/Indomaret),West Java,DIST-JBR-01,73381750
+OUT-0045,MTI Store WEST-06,Modern Trade,Minimarket (Alfamart/Indomaret),West Java,DIST-JBR-01,57714450
+OUT-0046,Supermarket WEST-01,Modern Trade,Supermarket,West Java,DIST-JBR-01,180833523
+OUT-0047,Supermarket WEST-02,Modern Trade,Supermarket,West Java,DIST-JBR-01,156584263
+OUT-0048,Official Store WEST-01,E-Commerce,Official Store (Shopee/TikTok),West Java,DIST-JBR-01,283720714
+OUT-0049,Warung CENT-01,General Trade,Warung,Central Java,DIST-JTG-01,16899582
+OUT-0050,Warung CENT-02,General Trade,Warung,Central Java,DIST-JTG-01,13107650
+OUT-0051,Warung CENT-03,General Trade,Warung,Central Java,DIST-JTG-01,13182533
+OUT-0052,Warung CENT-04,General Trade,Warung,Central Java,DIST-JTG-01,10933098
+OUT-0053,Warung CENT-05,General Trade,Warung,Central Java,DIST-JTG-01,11737689
+OUT-0054,Warung CENT-06,General Trade,Warung,Central Java,DIST-JTG-01,21113164
+OUT-0055,Warung CENT-07,General Trade,Warung,Central Java,DIST-JTG-01,17072495
+OUT-0056,Warung CENT-08,General Trade,Warung,Central Java,DIST-JTG-01,16527834
+OUT-0057,Warung CENT-09,General Trade,Warung,Central Java,DIST-JTG-01,10395941
+OUT-0058,Warung CENT-10,General Trade,Warung,Central Java,DIST-JTG-01,18207775
+OUT-0059,Warung CENT-11,General Trade,Warung,Central Java,DIST-JTG-01,10287634
+OUT-0060,Warung CENT-12,General Trade,Warung,Central Java,DIST-JTG-01,13312376
+OUT-0061,Grosir CENT-01,General Trade,Grosir,Central Java,DIST-JTG-01,238428502
+OUT-0062,Grosir CENT-02,General Trade,Grosir,Central Java,DIST-JTG-01,185999963
+OUT-0063,Grosir CENT-03,General Trade,Grosir,Central Java,DIST-JTG-01,173542461
+OUT-0064,MTI Store CENT-01,Modern Trade,Minimarket (Alfamart/Indomaret),Central Java,DIST-JTG-01,89499926
+OUT-0065,MTI Store CENT-02,Modern Trade,Minimarket (Alfamart/Indomaret),Central Java,DIST-JTG-01,99785374
+OUT-0066,MTI Store CENT-03,Modern Trade,Minimarket (Alfamart/Indomaret),Central Java,DIST-JTG-01,95439994
+OUT-0067,MTI Store CENT-04,Modern Trade,Minimarket (Alfamart/Indomaret),Central Java,DIST-JTG-01,59888124
+OUT-0068,MTI Store CENT-05,Modern Trade,Minimarket (Alfamart/Indomaret),Central Java,DIST-JTG-01,47086515
+OUT-0069,MTI Store CENT-06,Modern Trade,Minimarket (Alfamart/Indomaret),Central Java,DIST-JTG-01,65504448
+OUT-0070,Supermarket CENT-01,Modern Trade,Supermarket,Central Java,DIST-JTG-01,162838540
+OUT-0071,Supermarket CENT-02,Modern Trade,Supermarket,Central Java,DIST-JTG-01,153757254
+OUT-0072,Official Store CENT-01,E-Commerce,Official Store (Shopee/TikTok),Central Java,DIST-JTG-01,406298331
+OUT-0073,Warung EAST-01,General Trade,Warung,East Java,DIST-JTM-01,23309518
+OUT-0074,Warung EAST-02,General Trade,Warung,East Java,DIST-JTM-01,14266313
+OUT-0075,Warung EAST-03,General Trade,Warung,East Java,DIST-JTM-01,19752562
+OUT-0076,Warung EAST-04,General Trade,Warung,East Java,DIST-JTM-01,15569673
+OUT-0077,Warung EAST-05,General Trade,Warung,East Java,DIST-JTM-01,23924216
+OUT-0078,Warung EAST-06,General Trade,Warung,East Java,DIST-JTM-01,16587514
+OUT-0079,Warung EAST-07,General Trade,Warung,East Java,DIST-JTM-01,13464570
+OUT-0080,Warung EAST-08,General Trade,Warung,East Java,DIST-JTM-01,13170702
+OUT-0081,Warung EAST-09,General Trade,Warung,East Java,DIST-JTM-01,18238026
+OUT-0082,Warung EAST-10,General Trade,Warung,East Java,DIST-JTM-01,13430139
+OUT-0083,Warung EAST-11,General Trade,Warung,East Java,DIST-JTM-01,18611834
+OUT-0084,Warung EAST-12,General Trade,Warung,East Java,DIST-JTM-01,23654948
+OUT-0085,Grosir EAST-01,General Trade,Grosir,East Java,DIST-JTM-01,172396587
+OUT-0086,Grosir EAST-02,General Trade,Grosir,East Java,DIST-JTM-01,141332830
+OUT-0087,Grosir EAST-03,General Trade,Grosir,East Java,DIST-JTM-01,275575237
+OUT-0088,MTI Store EAST-01,Modern Trade,Minimarket (Alfamart/Indomaret),East Java,DIST-JTM-01,89837090
+OUT-0089,MTI Store EAST-02,Modern Trade,Minimarket (Alfamart/Indomaret),East Java,DIST-JTM-01,58545478
+OUT-0090,MTI Store EAST-03,Modern Trade,Minimarket (Alfamart/Indomaret),East Java,DIST-JTM-01,55271949
+OUT-0091,MTI Store EAST-04,Modern Trade,Minimarket (Alfamart/Indomaret),East Java,DIST-JTM-01,59946272
+OUT-0092,MTI Store EAST-05,Modern Trade,Minimarket (Alfamart/Indomaret),East Java,DIST-JTM-01,98651591
+OUT-0093,MTI Store EAST-06,Modern Trade,Minimarket (Alfamart/Indomaret),East Java,DIST-JTM-01,110957932
+OUT-0094,Supermarket EAST-01,Modern Trade,Supermarket,East Java,DIST-JTM-01,215677433
+OUT-0095,Supermarket EAST-02,Modern Trade,Supermarket,East Java,DIST-JTM-01,149689097
+OUT-0096,Official Store EAST-01,E-Commerce,Official Store (Shopee/TikTok),East Java,DIST-JTM-01,312326923
+OUT-0097,Warung SUMA-01,General Trade,Warung,Sumatera,DIST-SUM-01,19751129
+OUT-0098,Warung SUMA-02,General Trade,Warung,Sumatera,DIST-SUM-01,13866840
+OUT-0099,Warung SUMA-03,General Trade,Warung,Sumatera,DIST-SUM-01,19435587
+OUT-0100,Warung SUMA-04,General Trade,Warung,Sumatera,DIST-SUM-01,18045824
+OUT-0101,Warung SUMA-05,General Trade,Warung,Sumatera,DIST-SUM-01,7344660
+OUT-0102,Warung SUMA-06,General Trade,Warung,Sumatera,DIST-SUM-01,16281094
+OUT-0103,Warung SUMA-07,General Trade,Warung,Sumatera,DIST-SUM-01,15789550
+OUT-0104,Warung SUMA-08,General Trade,Warung,Sumatera,DIST-SUM-01,13965826
+OUT-0105,Warung SUMA-09,General Trade,Warung,Sumatera,DIST-SUM-01,10561997
+OUT-0106,Warung SUMA-10,General Trade,Warung,Sumatera,DIST-SUM-01,15276118
+OUT-0107,Warung SUMA-11,General Trade,Warung,Sumatera,DIST-SUM-01,8605557
+OUT-0108,Warung SUMA-12,General Trade,Warung,Sumatera,DIST-SUM-01,12678042
+OUT-0109,Grosir SUMA-01,General Trade,Grosir,Sumatera,DIST-SUM-01,142252700
+OUT-0110,Grosir SUMA-02,General Trade,Grosir,Sumatera,DIST-SUM-01,209765150
+OUT-0111,Grosir SUMA-03,General Trade,Grosir,Sumatera,DIST-SUM-01,199240146
+OUT-0112,MTI Store SUMA-01,Modern Trade,Minimarket (Alfamart/Indomaret),Sumatera,DIST-SUM-01,55908259
+OUT-0113,MTI Store SUMA-02,Modern Trade,Minimarket (Alfamart/Indomaret),Sumatera,DIST-SUM-01,69784287
+OUT-0114,MTI Store SUMA-03,Modern Trade,Minimarket (Alfamart/Indomaret),Sumatera,DIST-SUM-01,50951135
+OUT-0115,MTI Store SUMA-04,Modern Trade,Minimarket (Alfamart/Indomaret),Sumatera,DIST-SUM-01,93888728
+OUT-0116,MTI Store SUMA-05,Modern Trade,Minimarket (Alfamart/Indomaret),Sumatera,DIST-SUM-01,91425336
+OUT-0117,MTI Store SUMA-06,Modern Trade,Minimarket (Alfamart/Indomaret),Sumatera,DIST-SUM-01,57959020
+OUT-0118,Supermarket SUMA-01,Modern Trade,Supermarket,Sumatera,DIST-SUM-01,200008727
+OUT-0119,Supermarket SUMA-02,Modern Trade,Supermarket,Sumatera,DIST-SUM-01,195691710
+OUT-0120,Official Store SUMA-01,E-Commerce,Official Store (Shopee/TikTok),Sumatera,DIST-SUM-01,195013282
+OUT-0121,Warung KALI-01,General Trade,Warung,Kalimantan,DIST-KAL-01,12138848
+OUT-0122,Warung KALI-02,General Trade,Warung,Kalimantan,DIST-KAL-01,10108349
+OUT-0123,Warung KALI-03,General Trade,Warung,Kalimantan,DIST-KAL-01,12285500
+OUT-0124,Warung KALI-04,General Trade,Warung,Kalimantan,DIST-KAL-01,10026218
+OUT-0125,Warung KALI-05,General Trade,Warung,Kalimantan,DIST-KAL-01,5205204
+OUT-0126,Warung KALI-06,General Trade,Warung,Kalimantan,DIST-KAL-01,8149820
+OUT-0127,Warung KALI-07,General Trade,Warung,Kalimantan,DIST-KAL-01,5377238
+OUT-0128,Warung KALI-08,General Trade,Warung,Kalimantan,DIST-KAL-01,13654797
+OUT-0129,Warung KALI-09,General Trade,Warung,Kalimantan,DIST-KAL-01,13196369
+OUT-0130,Warung KALI-10,General Trade,Warung,Kalimantan,DIST-KAL-01,12768156
+OUT-0131,Warung KALI-11,General Trade,Warung,Kalimantan,DIST-KAL-01,7998378
+OUT-0132,Warung KALI-12,General Trade,Warung,Kalimantan,DIST-KAL-01,5727119
+OUT-0133,Grosir KALI-01,General Trade,Grosir,Kalimantan,DIST-KAL-01,144105935
+OUT-0134,Grosir KALI-02,General Trade,Grosir,Kalimantan,DIST-KAL-01,150827570
+OUT-0135,Grosir KALI-03,General Trade,Grosir,Kalimantan,DIST-KAL-01,66851211
+OUT-0136,MTI Store KALI-01,Modern Trade,Minimarket (Alfamart/Indomaret),Kalimantan,DIST-KAL-01,49783097
+OUT-0137,MTI Store KALI-02,Modern Trade,Minimarket (Alfamart/Indomaret),Kalimantan,DIST-KAL-01,32174228
+OUT-0138,MTI Store KALI-03,Modern Trade,Minimarket (Alfamart/Indomaret),Kalimantan,DIST-KAL-01,61385441
+OUT-0139,MTI Store KALI-04,Modern Trade,Minimarket (Alfamart/Indomaret),Kalimantan,DIST-KAL-01,61606504
+OUT-0140,MTI Store KALI-05,Modern Trade,Minimarket (Alfamart/Indomaret),Kalimantan,DIST-KAL-01,34674539
+OUT-0141,MTI Store KALI-06,Modern Trade,Minimarket (Alfamart/Indomaret),Kalimantan,DIST-KAL-01,49330680
+OUT-0142,Supermarket KALI-01,Modern Trade,Supermarket,Kalimantan,DIST-KAL-01,135179573
+OUT-0143,Supermarket KALI-02,Modern Trade,Supermarket,Kalimantan,DIST-KAL-01,105565889
+OUT-0144,Official Store KALI-01,E-Commerce,Official Store (Shopee/TikTok),Kalimantan,DIST-KAL-01,253099554
+OUT-0145,Warung SULA-01,General Trade,Warung,Sulawesi,DIST-SUL-01,8354358
+OUT-0146,Warung SULA-02,General Trade,Warung,Sulawesi,DIST-SUL-01,6579104
+OUT-0147,Warung SULA-03,General Trade,Warung,Sulawesi,DIST-SUL-01,9330087
+OUT-0148,Warung SULA-04,General Trade,Warung,Sulawesi,DIST-SUL-01,10931420
+OUT-0149,Warung SULA-05,General Trade,Warung,Sulawesi,DIST-SUL-01,6489668
+OUT-0150,Warung SULA-06,General Trade,Warung,Sulawesi,DIST-SUL-01,7418416
+OUT-0151,Warung SULA-07,General Trade,Warung,Sulawesi,DIST-SUL-01,13159254
+OUT-0152,Warung SULA-08,General Trade,Warung,Sulawesi,DIST-SUL-01,10258975
+OUT-0153,Warung SULA-09,General Trade,Warung,Sulawesi,DIST-SUL-01,8480040
+OUT-0154,Warung SULA-10,General Trade,Warung,Sulawesi,DIST-SUL-01,9147637
+OUT-0155,Warung SULA-11,General Trade,Warung,Sulawesi,DIST-SUL-01,5816435
+OUT-0156,Warung SULA-12,General Trade,Warung,Sulawesi,DIST-SUL-01,6687457
+OUT-0157,Grosir SULA-01,General Trade,Grosir,Sulawesi,DIST-SUL-01,84427700
+OUT-0158,Grosir SULA-02,General Trade,Grosir,Sulawesi,DIST-SUL-01,106947784
+OUT-0159,Grosir SULA-03,General Trade,Grosir,Sulawesi,DIST-SUL-01,74710325
+OUT-0160,MTI Store SULA-01,Modern Trade,Minimarket (Alfamart/Indomaret),Sulawesi,DIST-SUL-01,35588477
+OUT-0161,MTI Store SULA-02,Modern Trade,Minimarket (Alfamart/Indomaret),Sulawesi,DIST-SUL-01,29768730
+OUT-0162,MTI Store SULA-03,Modern Trade,Minimarket (Alfamart/Indomaret),Sulawesi,DIST-SUL-01,51613015
+OUT-0163,MTI Store SULA-04,Modern Trade,Minimarket (Alfamart/Indomaret),Sulawesi,DIST-SUL-01,35928729
+OUT-0164,MTI Store SULA-05,Modern Trade,Minimarket (Alfamart/Indomaret),Sulawesi,DIST-SUL-01,62311380
+OUT-0165,MTI Store SULA-06,Modern Trade,Minimarket (Alfamart/Indomaret),Sulawesi,DIST-SUL-01,60525780
+OUT-0166,Supermarket SULA-01,Modern Trade,Supermarket,Sulawesi,DIST-SUL-01,78802305
+OUT-0167,Supermarket SULA-02,Modern Trade,Supermarket,Sulawesi,DIST-SUL-01,94848444
+OUT-0168,Official Store SULA-01,E-Commerce,Official Store (Shopee/TikTok),Sulawesi,DIST-SUL-01,204332800
